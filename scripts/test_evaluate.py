@@ -15,8 +15,12 @@ MEMBERS = [{"symbol": "M%03d" % i, "security": "Member %d" % i, "cik": "%010d" %
            for i in range(500)]
 
 
+ELIG = {"eligible_names": "3000", "eligible_return": "0.010000", "eligible_return_by_size": "0.030000"}
+ELIG_ARG = "3000,0.01,0.03"
+
+
 def price(ticker, isin, entry, exit_, status="held", entry_date="2026-10-01", exit_date="2026-12-31", group="pick",
-          market_value=""):
+          market_value="1000000000"):
     return {"group": group, "ticker": ticker, "isin": isin, "entry_date": entry_date, "entry_open": entry,
             "exit_date": exit_date, "exit_close": exit_, "status": status, "market_value": market_value}
 
@@ -51,25 +55,53 @@ class OnePortfolio(unittest.TestCase):
         rows, ew = E.build_results(PICKS, prices(), MEMBERS)
         self.assertEqual([r["total_return"] for r in rows], ["0.100000", "-0.100000", "0.250000", "-1.000000"])
         self.assertEqual((len(ew), set(r["total_return"] for r in ew)), (500, {"0.020000"}))
-        s = E.summarize("2026-Q4", rows, ew, "2026-10-01", "2027-01-01")
+        s = E.summarize("2026-Q4", rows, ew, "2026-10-01", "2027-01-01", ELIG)
         self.assertEqual((s["return"], s["sp500ew_return"], s["excess_vs_sp500ew"], s["names"], s["sp500ew_names"]),
                          ("-0.187500", "0.020000", "-0.207500", "4", "500"))
         self.assertEqual((s["entry_date"], s["exit_date"]), ("2026-10-01", "2026-12-31"))
         self.assertEqual(s["sp500_return"], "0.020000")  # every member the same size: the two benchmarks agree
         self.assertEqual(set(r["market_value"] for r in ew), {"1000000000"})
 
-    def test_green_two_benchmarks_and_excess_against_the_equal_weight_only(self):
+    def test_green_four_excess_figures_each_against_a_benchmark_weighted_the_same_way(self):
         self.assertEqual([c for c in E.SUMMARY_COLUMNS if "sp500" in c],
                          ["sp500ew_names", "sp500ew_return", "excess_vs_sp500ew", "cumulative_sp500ew",
                           "sp500_return", "cumulative_sp500"])
+        self.assertEqual([c for c in E.SUMMARY_COLUMNS if c.startswith("excess")],
+                         ["excess_vs_sp500ew", "excess_by_size", "excess_vs_eligible", "excess_vs_eligible_by_size"])
         self.assertNotIn("benchmark", E.STATUSES)
-        self.assertNotIn("market_value", E.RESULT_COLUMNS)  # the picks carry no market value
+        self.assertIn("market_value", E.RESULT_COLUMNS)  # from methodology 1.3 the picks carry their market value
+
+    def test_green_the_by_size_portfolio_and_the_excess_against_all_eligible(self):
+        p = prices()
+        p[0]["market_value"] = "3000000000"  # AAA (+10%) three times the size of each other pick
+        rows, ew = E.build_results(PICKS, p, MEMBERS)
+        s = E.summarize("2026-Q4", rows, ew, "2026-10-01", "2027-01-01", ELIG)
+        self.assertEqual((s["return"], s["return_by_size"]), ("-0.187500", "-0.091667"))  # (3*0.1-0.1+0.25-1)/6
+        self.assertEqual((s["excess_vs_sp500ew"], s["excess_by_size"]), ("-0.207500", "-0.111667"))
+        self.assertEqual((s["excess_vs_eligible"], s["excess_vs_eligible_by_size"]), ("-0.197500", "-0.121667"))
+        self.assertEqual((s["eligible_names"], s["eligible_return"], s["eligible_return_by_size"]), ("3000", "0.010000", "0.030000"))
+
+    def test_red_a_pick_without_a_market_value(self):
+        p = prices()
+        p[1]["market_value"] = ""
+        with self.assertRaisesRegex(E.EvaluationError, "NASDAQ:BBB: no market value"):
+            E.build_results(PICKS, p, MEMBERS)
+
+    def test_red_all_eligible_figures_missing_or_malformed(self):
+        rows, ew = E.build_results(PICKS, prices(), MEMBERS)
+        for bad, why in ((None, "no all-eligible figures"), (dict(ELIG, eligible_names="3"), "fewer than the 4 picks"),
+                         (dict(ELIG, eligible_names="3000.5"), "not a whole number"),
+                         (dict(ELIG, eligible_return="n/a"), "eligible_return is not a number"),
+                         (dict(ELIG, eligible_return_by_size="-1"), "not a return above -100%"),
+                         (dict(ELIG, eligible_return=""), "no all-eligible figures")):
+            with self.assertRaisesRegex(E.EvaluationError, why):
+                E.summarize("2026-Q4", rows, ew, "2026-10-01", "2027-01-01", bad)
 
     def test_green_the_size_weighted_benchmark_weights_by_market_value(self):
         p = prices()
         p[4].update(exit_close="112", market_value="499000000000")  # M000: +12%, as large as the other 499 together
         rows, ew = E.build_results(PICKS, p, MEMBERS)
-        s = E.summarize("2026-Q4", rows, ew, "2026-10-01", "2027-01-01")
+        s = E.summarize("2026-Q4", rows, ew, "2026-10-01", "2027-01-01", ELIG)
         self.assertEqual((s["sp500ew_return"], s["sp500_return"]), ("0.020200", "0.070000"))
         self.assertEqual(s["excess_vs_sp500ew"], "-0.207700")  # excess stays against the equal weight
 
@@ -91,7 +123,7 @@ class OnePortfolio(unittest.TestCase):
         rows, ew = E.build_results(PICKS, prices(), MEMBERS)
         ew[7]["market_value"] = ""
         with self.assertRaisesRegex(E.EvaluationError, "no market value"):
-            E.summarize("2026-Q4", rows, ew, "2026-10-01", "2027-01-01")
+            E.summarize("2026-Q4", rows, ew, "2026-10-01", "2027-01-01", ELIG)
 
     def test_green_delisted_name_uses_last_close_then_cash(self):
         rows, _ = E.build_results(PICKS, prices(), MEMBERS)
@@ -163,7 +195,7 @@ class OnePortfolio(unittest.TestCase):
         rows, ew = E.build_results(PICKS, prices(), MEMBERS)
         ew[7]["total_return"] = "0.200000"
         with self.assertRaisesRegex(E.EvaluationError, "does not follow"):
-            E.summarize("2026-Q4", rows, ew, "2026-10-01", "2027-01-01")
+            E.summarize("2026-Q4", rows, ew, "2026-10-01", "2027-01-01", ELIG)
 
 
 class MemberList(unittest.TestCase):
@@ -277,9 +309,10 @@ class FromSeries(unittest.TestCase):
         self.assertEqual(r["status"], "zero: bankruptcy, no payout")
 
 
-def summary_row(label, entry, exit_, ret, ew, sp=None):
+def summary_row(label, entry, exit_, ret, ew, sp=None, size=None, el=None, els=None):
     return {"portfolio": label, "entry_date": entry, "exit_date": exit_, "return": ret, "sp500ew_return": ew,
-            "sp500_return": ew if sp is None else sp}
+            "sp500_return": ew if sp is None else sp, "return_by_size": ret if size is None else size,
+            "eligible_return": ew if el is None else el, "eligible_return_by_size": ew if els is None else els}
 
 
 class Chain(unittest.TestCase):
@@ -288,6 +321,12 @@ class Chain(unittest.TestCase):
                         summary_row("2027-Q1", "2027-01-04", "2027-03-31", "-0.050000", "0.010000", "-0.020000")])
         self.assertEqual([(r["cumulative_growth_of_1"], r["cumulative_sp500ew"], r["cumulative_sp500"]) for r in rows],
                          [("1.100000", "1.020000", "1.050000"), ("1.045000", "1.030200", "1.029000")])
+
+    def test_green_chaining_by_size_and_all_eligible(self):
+        rows = E.chain([summary_row("2026-Q4", "2026-10-01", "2026-12-31", "0.1", "0.02", size="0.2", el="0.03", els="-0.1"),
+                        summary_row("2027-Q1", "2027-01-04", "2027-03-31", "0.1", "0.02", size="-0.5", el="0.03", els="0.1")])
+        self.assertEqual([(r["cumulative_by_size"], r["cumulative_eligible"], r["cumulative_eligible_by_size"]) for r in rows],
+                         [("1.200000", "1.030000", "0.900000"), ("0.600000", "1.060900", "0.990000")])
 
     def test_red_a_gap_between_portfolios(self):
         with self.assertRaisesRegex(E.EvaluationError, "gap or an overlap"):
@@ -312,12 +351,16 @@ class Chain(unittest.TestCase):
             write(root, "README.md", "x\n%s\n%s\n" % (E.START, E.END))
             write(root, "benchmarks/2026-Q4.sp500.csv", members_text())  # 2026-Q4: published at the reveal, its seal names no list
             p = write(root, "prices.csv", E.to_csv(prices(), E.PRICE_COLUMNS))
-            self.assertEqual(E.main(["--root", root, "--close", "2026-Q4", "--prices", p, "--revealed", "2027-01-01"]), 0)
+            self.assertEqual(E.main(["--root", root, "--close", "2026-Q4", "--prices", p, "--revealed", "2027-01-01"]), 1)  # no --eligible
+            self.assertFalse(os.path.exists(os.path.join(root, "results", "2026-Q4.csv")))
+            self.assertEqual(E.main(["--root", root, "--close", "2026-Q4", "--prices", p, "--revealed", "2027-01-01",
+                                     "--eligible", ELIG_ARG]), 0)
             ew_rows = E.read_csv(os.path.join(root, "results", "2026-Q4.sp500ew.csv"))
             self.assertEqual((len(ew_rows), list(ew_rows[0].keys())), (500, E.MEMBER_RESULT_COLUMNS))
             pick_rows = E.read_csv(os.path.join(root, "results", "2026-Q4.csv"))
             self.assertEqual((len(pick_rows), list(pick_rows[0].keys())), (4, E.RESULT_COLUMNS))  # the picks only
-            self.assertEqual(E.main(["--root", root, "--close", "2026-Q4", "--prices", p, "--revealed", "2027-01-01"]), 1)  # frozen
+            self.assertEqual(E.main(["--root", root, "--close", "2026-Q4", "--prices", p, "--revealed", "2027-01-01",
+                                     "--eligible", ELIG_ARG]), 1)  # frozen
             self.assertEqual(E.main(["--root", root]), 0)  # GREEN: the files agree
             sp = os.path.join(root, "results", "summary.csv")
             text = E.read_text(sp)
@@ -325,9 +368,19 @@ class Chain(unittest.TestCase):
                 f.write(text.replace("0.812500", "0.900000"))  # plant a wrong cumulative value
             self.assertEqual(E.main(["--root", root]), 1)  # RED
             readme = E.read_text(os.path.join(root, "README.md"))
-            self.assertIn("Since launch: $1 in the record is now $0.81. In the S&P 500 equal weight: $1.02. In the S&P 500: $1.02.", readme)
-            self.assertIn("| +2.00% | +2.00% | -20.75% | - |", readme)  # no note yet: no link
-            self.assertIn("| Return | S&P 500 equal weight | S&P 500 | Excess | Note |", readme)
+            self.assertIn("Since launch, equal weight: $1 in the record is now $0.81. In the S&P 500 equal weight: $1.02. "
+                          "In all eligible companies: $1.01.", readme)
+            self.assertIn("Since launch, by size: $1 in the record is now $0.81. In the S&P 500: $1.02. "
+                          "In all eligible companies: $1.03.", readme)
+            self.assertIn("| -18.75% | +2.00% | -20.75% | +1.00% | -19.75% | - |", readme)  # equal weight; no note yet: no link
+            self.assertIn("| -18.75% | +2.00% | -20.75% | +3.00% | -21.75% | - |", readme)  # by size: every pick the same size
+            self.assertIn("**Equal weight**\n\n| Portfolio | Chosen | Fingerprint | Revealed | Return | S&P 500 equal weight | "
+                          "Excess vs S&P 500 equal weight | All eligible | Excess vs all eligible | Note |", readme)
+            self.assertIn("**By size**\n\n| Portfolio | Chosen | Fingerprint | Revealed | Return | S&P 500 | "
+                          "Excess vs S&P 500 | All eligible | Excess vs all eligible | Note |", readme)
+            with open(sp, "w", encoding="utf-8") as f:
+                f.write(text.replace(",3000,0.010000,", ",3000,0.020000,"))  # a changed all-eligible return
+            self.assertEqual(E.main(["--root", root]), 1)  # RED: the excess against it no longer follows
             with open(sp, "w", encoding="utf-8") as f:
                 f.write(text)  # restore the correct summary
             self.assertEqual(E.main(["--root", root]), 0)
@@ -390,7 +443,8 @@ class SealedLate(unittest.TestCase):
 
     def close(self, rows):
         p = write(self.root, "prices.csv", E.to_csv(rows, E.PRICE_COLUMNS))
-        return E.main(["--root", self.root, "--close", "2026-Q4", "--prices", p, "--revealed", "2027-01-01"])
+        return E.main(["--root", self.root, "--close", "2026-Q4", "--prices", p, "--revealed", "2027-01-01",
+                       "--eligible", ELIG_ARG])
 
     def readme(self):
         return E.read_text(os.path.join(self.root, "README.md"))
@@ -404,7 +458,7 @@ class SealedLate(unittest.TestCase):
     def test_green_an_open_late_portfolio_is_marked_sealed_late(self):
         self.seal(LATE)
         self.assertEqual(E.main(["--root", self.root, "--write"]), 0)
-        self.assertIn("| 2026-Q4 | 2026-10-07, sealed late (entry 2026-10-08) | [`00000000`](seals/2026-Q4.seal) | due 2027-01-01 | - | - | - | - | - |", self.readme())  # an open quarter shows no figures
+        self.assertIn("| 2026-Q4 | 2026-10-07, sealed late (entry 2026-10-08) | [`00000000`](seals/2026-Q4.seal) | due 2027-01-01 | - | - | - | - | - | - |", self.readme())  # an open quarter shows no figures
 
     def test_green_a_closed_late_portfolio_enters_on_its_day_and_is_marked(self):
         self.seal(LATE)
@@ -445,26 +499,31 @@ class SealedLate(unittest.TestCase):
 
 
 def chain_of(values):
-    """Summary rows with given (record, equal weight, by size) growth values, one per quarter from 2026-Q1."""
-    return [{"portfolio": "2026-Q%d" % (i + 1), "cumulative_growth_of_1": E.r6(g), "cumulative_sp500ew": E.r6(b),
-             "cumulative_sp500": E.r6(s)} for i, (g, b, s) in enumerate(values)]
+    """Summary rows with given growth values, one per quarter from 2026-Q1: (record, S&P 500 equal weight, S&P 500,
+    record by size, all eligible, all eligible by size)."""
+    keys = ("cumulative_growth_of_1", "cumulative_sp500ew", "cumulative_sp500", "cumulative_by_size",
+            "cumulative_eligible", "cumulative_eligible_by_size")
+    return [dict({"portfolio": "2026-Q%d" % (i + 1)}, **{k: E.r6(v) for k, v in zip(keys, vs)}) for i, vs in enumerate(values)]
 
 
 class EquityCurve(unittest.TestCase):
-    def test_green_one_point_per_quarter_from_one_dollar(self):
-        svg = E.equity_svg(chain_of([(0.965283, 1.002791, 1.01), (1.128302, 1.112480, 1.04), (1.105335, 1.092729, 1.25)]))
-        self.assertEqual(svg.count("<polyline"), 3)  # the record and the two benchmarks
-        self.assertEqual(svg.count("<circle"), 12)  # 1.00 plus three quarters, for each line
+    def test_green_two_panels_one_point_per_quarter_from_one_dollar(self):
+        svg = E.equity_svg(chain_of([(0.965283, 1.002791, 1.01, 0.98, 1.0, 1.02), (1.128302, 1.112480, 1.04, 1.1, 1.05, 1.06),
+                                     (1.105335, 1.092729, 1.25, 1.2, 1.07, 1.08)]))
+        self.assertEqual(svg.count("<polyline"), 6)  # in each panel: the record and its two benchmarks
+        self.assertEqual(svg.count("<circle"), 24)  # 1.00 plus three quarters, for each line
         for text in ("Start", "2026-Q1", "2026-Q3", "Growth of $1", "End of quarter", "MonkScore 90+ record",
-                     "S&amp;P 500 equal weight", ">S&amp;P 500<", "$1.11", "$1.09", "$1.25"):
+                     ">Equal weight<", ">By size<", "S&amp;P 500 equal weight", ">S&amp;P 500<", ">All eligible<",
+                     "$1.11", "$1.09", "$1.25", "$1.20", "$1.07", "$1.08"):
             self.assertIn(text, svg)
-        first = [p.split(",") for p in svg.split('<polyline points="')[3].split('"')[0].split()]
-        self.assertTrue(float(first[1][1]) > float(first[0][1]))  # the down quarter (Q1) goes down the page
-        top = float(svg.split('<polyline points="')[1].split('"')[0].split()[-1].split(",")[1])
-        self.assertTrue(top >= E.SVG_TOP)  # the axis takes the by-size line too: its 1.25 stays inside the chart
+        lines = svg.split('<polyline points="')[1:]
+        record = [p.split(",") for p in lines[2].split('"')[0].split()]  # panel 1 draws the record last
+        self.assertTrue(float(record[1][1]) > float(record[0][1]))  # the down quarter (Q1) goes down the page
+        top = min(float(p.split(",")[1]) for p in lines[4].split('"')[0].split())  # panel 2, the S&P 500 with 1.25
+        self.assertTrue(top >= E.SVG_H + E.SVG_TOP)  # one scale for both panels: its 1.25 stays inside the lower chart
 
     def test_green_deterministic_and_self_contained(self):
-        rows = chain_of([(1.1, 1.02, 1.05), (1.045, 1.0302, 1.029)])
+        rows = chain_of([(1.1, 1.02, 1.05, 1.1, 1.0, 1.0), (1.045, 1.0302, 1.029, 1.0, 1.0, 1.0)])
         self.assertEqual(E.equity_svg(rows), E.equity_svg(rows))
         svg = E.equity_svg(rows)
         for banned in ("<script", "http://fonts", "https://", "@import", "href="):

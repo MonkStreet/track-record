@@ -6,7 +6,7 @@
 
 ### What is this?
 
-Every quarter, we take all US stocks with a MonkScore of 90 or more. We treat them as one portfolio. At the end of the quarter, we publish how that portfolio did, next to the S&P 500 equal weight and the S&P 500, with dividends. The table under "Results" is the track record.
+Every quarter, we take all US stocks with a MonkScore of 90 or more. We treat them as one portfolio. At the end of the quarter, we publish how that portfolio did, two ways: with every stock at the same weight, and with each stock weighted by its size. Each is compared with the S&P 500 weighted the same way, and with every stock we could have picked, with dividends. The table under "Results" is the track record.
 
 ### Where is this quarter's list?
 
@@ -30,17 +30,25 @@ Subscribe at [monk.st](https://monk.st). Or come back here when the quarter ends
 
 ## Results
 
-Each row is one portfolio. "Return" is the average return of its stocks, from the first open of the quarter to the last close, before costs. "Excess" is that return minus the S&P 500 equal weight, with dividends, over the same days. "S&P 500" is the same members weighted by size, as the official index is, shown for comparison. The top row is the current quarter: its list is sealed, so it shows only the fingerprint until the quarter ends. Open a quarter to see every stock and its prices, or read its note to see what drove the result.
+There is one table for each way of weighting the portfolio. "Equal weight" gives every stock the same weight. "By size" weights each stock by its market value, as the official S&P 500 does. Each row is one portfolio, from the first open of the quarter to the last close, before costs, with dividends. Each table compares the portfolio with two benchmarks weighted the same way: the S&P 500, and "All eligible", every stock we could have picked. "Excess" is the portfolio's return minus the benchmark's return. The top row is the current quarter: its list is sealed, so it shows only the fingerprint until the quarter ends. Open a quarter to see every stock and its prices, or read its note to see what drove the result.
 
 <!-- results:start -->
-| Portfolio | Chosen | Fingerprint | Revealed | Return | S&P 500 equal weight | S&P 500 | Excess | Note |
-|---|---|---|---|---|---|---|---|---|
-| 2026-Q4 | 2026-10-01 | [`53415ce3`](seals/2026-Q4.seal) | due 2027-01-01 | - | - | - | - | - |
+**Equal weight**
+
+| Portfolio | Chosen | Fingerprint | Revealed | Return | S&P 500 equal weight | Excess vs S&P 500 equal weight | All eligible | Excess vs all eligible | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-Q4 | 2026-10-01 | [`53415ce3`](seals/2026-Q4.seal) | due 2027-01-01 | - | - | - | - | - | - |
+
+**By size**
+
+| Portfolio | Chosen | Fingerprint | Revealed | Return | S&P 500 | Excess vs S&P 500 | All eligible | Excess vs all eligible | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-Q4 | 2026-10-01 | [`53415ce3`](seals/2026-Q4.seal) | due 2027-01-01 | - | - | - | - | - | - |
 
 Since launch: no portfolio has closed yet.
 <!-- results:end -->
 
-[`scripts/evaluate.py`](scripts/evaluate.py) calculates every number above from the files in this repository. You can run it yourself.
+[`scripts/evaluate.py`](scripts/evaluate.py) calculates every number above from the files in this repository, except the "All eligible" figures. You can run it yourself.
 
 ## How each quarter works
 
@@ -65,12 +73,12 @@ Below is each way a track record can be faked, why it does not work here, and ho
 | Choose the winners after the quarter | The fingerprint of the list is public before the quarter starts. At the end, the list must match it exactly. | [Check the list](#check-the-list) |
 | Say a fingerprint is older than it is | An OpenTimestamps proof records the fingerprint in the Bitcoin blockchain. The GitHub release of the quarter attaches the seal and the proof. | [Check the date](#check-the-date) |
 | Remove a bad quarter | We only add results. Copies outside our control can keep the old files. | [Check for deletions](#check-for-deletions) |
-| Change the rules after a bad quarter | Methodology 1.2 sets the rules. A change applies only to later portfolios, and we announce it one month before. | [METHODOLOGY.md](METHODOLOGY.md) section 9 and [CHANGELOG.md](CHANGELOG.md) |
+| Change the rules after a bad quarter | Methodology 1.3 sets the rules. A change applies only to later portfolios, and we announce it one month before. | [METHODOLOGY.md](METHODOLOGY.md) section 9 and [CHANGELOG.md](CHANGELOG.md) |
 | Leave out companies that collapsed | Each company stays in its portfolio until the end of the quarter. | [Corporate actions](#corporate-actions) |
 | Use a price that nobody could get | Each portfolio starts at the 9:30 open after the fingerprint is public. | [Check the prices and the numbers](#check-the-prices-and-the-numbers) |
-| Use an easy benchmark | The S&P 500 equal weight, with dividends, gives each company the same weight, as our portfolio does. We also show the S&P 500 weighted by size. | [METHODOLOGY.md](METHODOLOGY.md) section 5 |
+| Use an easy benchmark | Each way of weighting the portfolio is compared with benchmarks weighted the same way: equal weight with the S&P 500 equal weight, by size with the S&P 500. Both are also compared with every stock we could have picked. | [METHODOLOGY.md](METHODOLOGY.md) section 5 |
 | Choose companies by hand | The list has every company that meets the rule on that day. | On the first day of the quarter, subscribers can make the same list on [app.monk.st](https://app.monk.st) |
-| Make up the numbers | All numbers come from the files in this repository and one public script. | [Check the prices and the numbers](#check-the-prices-and-the-numbers) |
+| Make up the numbers | All numbers come from the files in this repository and one public script, except the "All eligible" figures. We do not publish the list behind those. | [Check the prices and the numbers](#check-the-prices-and-the-numbers) |
 
 ### Check the list
 
@@ -119,7 +127,7 @@ It must show nothing. Public archives, such as [Software Heritage](https://www.s
 
 ### Check the prices and the numbers
 
-`results/<quarter>.csv` holds the entry open and the exit close of each name, in the columns `entry_open` and `exit_close`. `results/<quarter>.sp500ew.csv` holds the same for each S&P 500 member in `benchmarks/<quarter>.sp500.csv`. It also holds each member's market value at the close before the quarter, in the column `market_value`. The columns `entry_date` and `exit_date` give the day of each price. The prices come from a commercial market-data vendor and are dividend-adjusted. Every price is public. You can check any name against any free price source.
+`results/<quarter>.csv` holds the entry open and the exit close of each name, in the columns `entry_open` and `exit_close`. `results/<quarter>.sp500ew.csv` holds the same for each S&P 500 member in `benchmarks/<quarter>.sp500.csv`. Both files also hold every company's market value at the close before the quarter, in the column `market_value`. The columns `entry_date` and `exit_date` give the day of each price. The prices come from a commercial market-data vendor and are dividend-adjusted. Every price is public. You can check any name against any free price source.
 
 [`scripts/evaluate.py`](scripts/evaluate.py) uses only the files in this repository. It never calls a price vendor. Run it in a clone:
 
@@ -127,7 +135,7 @@ It must show nothing. Public archives, such as [Software Heritage](https://www.s
 python scripts/evaluate.py
 ```
 
-It calculates every return, the table, the since-launch line and the chart again, and compares them with the committed files. It prints `OK`, or the name of each file that differs.
+It calculates every return except the "All eligible" ones, the tables, the since-launch lines and the chart again, and compares them with the committed files. It prints `OK`, or the name of each file that differs.
 
 ### Corporate actions
 
@@ -145,8 +153,10 @@ The full rules are in [METHODOLOGY.md](METHODOLOGY.md) section 4.
 
 ## What this record cannot tell you
 
+- The by-size portfolio can hold a few very large companies with a large share of its money. Its result can depend on them.
+- You cannot rebuild the "All eligible" figures. We do not publish the list of eligible companies. From 2027-Q1, the seal holds its fingerprint, so we cannot change the list after we choose.
 - A few quarters prove little. The result of one quarter is mostly chance. Look at the trend over years.
-- Real returns are lower. We do not deduct trading costs or taxes. Also, it is difficult to buy about 350 companies in equal amounts.
+- Real returns are lower. We do not deduct trading costs or taxes. Also, it is difficult to buy about 350 companies in equal amounts, or in proportion to their size.
 - It is not advice. It shows how one rating did in the past. It does not tell you what to buy.
 
 ## A note from the founder
