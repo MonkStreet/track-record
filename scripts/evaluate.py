@@ -2,43 +2,34 @@
 
     python scripts/evaluate.py                 check: recompute everything, compare with the files
     python scripts/evaluate.py --write         rewrite results/summary.csv, results/equity.svg and the README results
-    python scripts/evaluate.py --close 2026-Q4 --prices <file.csv> --revealed 2027-01-01 --eligible <n>,<ew>,<size>
-                                               write results/2026-Q4.csv and results/2026-Q4.sp500ew.csv, then --write
+    python scripts/evaluate.py --close 2026-Q4 --prices <file.csv> --revealed 2027-01-04 --benchmarks <un>,<ur>,<sn>,<sr>
+                                               write results/2026-Q4.csv, then --write
 
-Inputs: picks/*.csv, seals/*.seal, benchmarks/*.sp500.csv, results/<portfolio>.csv and
-results/<portfolio>.sp500ew.csv (both frozen at close).
+Inputs: picks/<Q>.csv, seals/<Q>.seal and results/<Q>.csv of each closed quarter (frozen at close).
 Python standard library only. No network: the script never calls a price vendor.
 
-TWO WAYS (methodology 1.3). Each portfolio is reported at equal weight (the mean of the pick returns) and by size
-(their mean weighted by market_value, the market value at the close before the quarter). Each way is compared only with
-benchmarks weighted the same way, so there are four excess figures: equal weight against the S&P 500 equal weight and
-against all eligible companies at equal weight; by size against the S&P 500 and against all eligible companies by size.
-
-THE S&P 500 BENCHMARKS are built from the same members: every S&P 500 member of the formation day, in
-benchmarks/<portfolio>.sp500.csv (the Wikipedia page "List of S&P 500 companies" as it stood at the start of that day,
-with the page's version number), each priced with the same rules as a pick and written to
-results/<portfolio>.sp500ew.csv with its market value at the close before the quarter (market_value, US dollars).
-The S&P 500 equal weight is the mean of the members'
-returns. The S&P 500 (by size) is their mean weighted by market_value. From 2027-Q1 the seal line
-also holds sp500=<SHA-256 of the member file> sp500_rev=<version number>, and the member file must match it.
-results/<portfolio>.csv holds the picks only.
-
-ALL ELIGIBLE COMPANIES (methodology 1.3, section 5) are every company that met the listing, size and trading rules,
-with a MonkScore of any value. Their list is not published, so this script cannot make their figures: --eligible gives
-them at close (the number of companies, their equal-weight return and their by-size return), they are written to
-results/summary.csv, and a check takes them from there. The script checks their form only (a whole number of companies,
-at least the number of picks; returns above -100%) and makes every figure that follows from them (the two excess
-figures against them and the chained values).
+EQUAL WEIGHT, TWO COMPARISONS (methodology 1.4). A return is the mean of the name returns.
+  1. All picks against all US shares of $300M or more (every US common share on NYSE or Nasdaq of $300M or more at the
+     close before the quarter that traded in the 5 US trading days before it, with or without a MonkScore).
+  2. The picks that are S&P 500 members on the formation day (in_sp500 = 1 in results/<Q>.csv) against all members.
+The pick figures of both comparisons are made here from results/<Q>.csv. The benchmark figures (the number of companies
+and their return, for each benchmark) are made by us from public market information; this script cannot make them, so
+--benchmarks gives them at close, they are written to results/summary.csv, and a check takes them from there. The script
+checks their form only and makes every figure that follows from them (the excess, the growth of $1, the quarters won).
 
 The prices file of --close has the columns group, ticker, isin, entry_date, entry_open, exit_date, exit_close, status,
-market_value. group is pick (one row per pick, by ISIN) or sp500ew (one row per member, ticker = the member's
-symbol). market_value is a positive number on every row.
-The window (entry day, exit day) is the one shared by every held row.
+in_sp500: one row per pick (group pick). The window (entry day, exit day) is the one shared by every held row.
+
+A NAME THAT STOPS TRADING IN THE QUARTER (METHODOLOGY section 4):
+  trading ceased   it stays in at its last close, then cash at 0% to the end of the quarter
+  cash takeover    it was taken over for cash: exit_close is the cash price paid per share, exit_date its last trading day
+  zero: <reason>   a confirmed bankruptcy or delisting with no payout: -100%
+The return of each is exit_close / entry_open - 1.
 
 A portfolio SEALED LATE (its formation-day seal was missed and a human sealed it later in the same
 quarter) has a seal line ending in "sealed=late entry_date=<date>". Its entry is that day's open, the
 first open after its GitHub release; its formation= is the day it was chosen. Its results must enter
-on that day, the chain allows that later entry, and the README table marks the row "sealed late".
+on that day, the chain allows that later entry, and the README tables mark the row "sealed late".
 
 Rounding: each return is rounded to 6 decimals when it is written. The chained values use the
 written (rounded) returns, so anyone can check them from results/summary.csv alone.
@@ -46,7 +37,6 @@ written (rounded) returns, so anyone can check them from results/summary.csv alo
 
 import argparse
 import csv
-import hashlib
 import io
 import math
 import os
@@ -54,23 +44,21 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LABEL = "S&P 500 equal weight"
-LABEL_SIZE = "S&P 500"
-GROUPS = ("pick", "sp500ew")
-RESULT_COLUMNS = ["ticker", "isin", "entry_date", "entry_open", "exit_date", "exit_close", "total_return", "status",
-                  "market_value"]
-MEMBER_RESULT_COLUMNS = RESULT_COLUMNS
+GROUPS = ("pick",)
+RESULT_COLUMNS = ["ticker", "isin", "entry_date", "entry_open", "exit_date", "exit_close", "total_return", "status", "in_sp500"]
 PRICE_COLUMNS = ["group"] + [c for c in RESULT_COLUMNS if c != "total_return"]
-SUMMARY_COLUMNS = ["portfolio", "chosen", "revealed", "entry_date", "exit_date", "names", "return", "sp500ew_names",
-                   "sp500ew_return", "excess_vs_sp500ew", "cumulative_growth_of_1", "cumulative_sp500ew",
-                   "sp500_return", "cumulative_sp500", "return_by_size", "excess_by_size", "cumulative_by_size",
-                   "eligible_names", "eligible_return", "eligible_return_by_size", "excess_vs_eligible",
-                   "excess_vs_eligible_by_size", "cumulative_eligible", "cumulative_eligible_by_size"]
-ELIGIBLE_COLUMNS = ["eligible_names", "eligible_return", "eligible_return_by_size"]
-MEMBER_COLUMNS = ["symbol", "security", "cik", "wikipedia_revision"]
-SP500_ROWS = (480, 520)  # the S&P 500 has about 503 lines (some companies have two share classes)
-STATUSES = ("held", "trading ceased", "late entry")  # and "zero: <reason>"
+BENCHMARK_COLUMNS = ["universe_names", "universe_return", "sp500_names", "sp500_return"]
+SP500_NAMES = (480, 520)  # the S&P 500 has about 503 lines (some companies have two share classes)
+SUMMARY_COLUMNS = ["portfolio", "chosen", "revealed", "entry_date", "exit_date",
+                   "names", "return", "universe_names", "universe_return", "excess_vs_universe",
+                   "sp500_picks", "sp500_picks_return", "sp500_names", "sp500_return", "excess_vs_sp500",
+                   "cumulative_growth_of_1", "cumulative_universe", "cumulative_sp500_picks", "cumulative_sp500",
+                   "quarters_won_vs_universe", "quarters_won_vs_sp500"]
+STATUSES = ("held", "trading ceased", "late entry", "cash takeover")  # and "zero: <reason>"
+CEASED = ("trading ceased", "cash takeover")
 START, END = "<!-- results:start -->", "<!-- results:end -->"
+UNIVERSE_LABEL = "all US shares of $300M or more"
+SP500_LABEL = "the S&P 500 (equal weight)"
 
 
 class EvaluationError(Exception):
@@ -98,11 +86,6 @@ def formation_of(label):
     return "%s-%02d-01" % (label[:4], (int(label[-1]) - 1) * 3 + 1)
 
 
-def sha256_file(path):
-    with open(path, "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()
-
-
 # ---- one portfolio --------------------------------------------------------------------------
 
 def member_return(row, exit_date):
@@ -122,12 +105,12 @@ def member_return(row, exit_date):
         raise EvaluationError("%s: a price is not positive" % row["ticker"])
     if status in ("held", "late entry") and row["exit_date"] != exit_date:
         raise EvaluationError("%s: exit date %s is not the portfolio exit %s" % (row["ticker"], row["exit_date"], exit_date))
-    if status == "trading ceased" and not (row["entry_date"] <= row["exit_date"] < exit_date):
+    if status in CEASED and not (row["entry_date"] <= row["exit_date"] < exit_date):
         raise EvaluationError("%s: last trading day %s is not inside the window" % (row["ticker"], row["exit_date"]))
     if row["entry_date"] > row["exit_date"]:
         raise EvaluationError("%s: entry %s is after exit %s" % (row["ticker"], row["entry_date"], row["exit_date"]))
-    # trading ceased: the last available close, then cash at 0% until exit.
-    # late entry: cash at 0% until the first available open. Both use the same formula.
+    # trading ceased: the last available close, then cash at 0% until exit. cash takeover: the cash paid, then cash at 0%.
+    # late entry: cash at 0% until the first available open. All use the same formula.
     return exit_ / entry - 1.0
 
 
@@ -150,17 +133,6 @@ def from_series(ticker, isin, series, entry_date, exit_date, zero_reason=None):
     return row
 
 
-def market_value(row):
-    """A member's market value at the close before the quarter: a positive number, or an error."""
-    try:
-        v = float(row.get("market_value", ""))
-    except (TypeError, ValueError):
-        raise EvaluationError("%s: no market value" % row["ticker"])
-    if not (v > 0 and math.isfinite(v)):
-        raise EvaluationError("%s: the market value is not positive" % row["ticker"])
-    return v
-
-
 def window_of(rows, what):
     """(entry_date, exit_date): the days shared by every held row. A held row on other days is an error."""
     days = set((r["entry_date"], r["exit_date"]) for r in rows if r["status"] == "held")
@@ -170,51 +142,38 @@ def window_of(rows, what):
     return days.pop()
 
 
-def build_results(picks, prices, members):
-    """picks: rows of picks/<Q>.csv. prices: PRICE_COLUMNS rows. members: rows of benchmarks/<Q>.sp500.csv.
-    Returns (results, sp500ew): the frozen rows of results/<Q>.csv (one per pick, pick-file order) and of
-    results/<Q>.sp500ew.csv (one per member, member-file order)."""
-    groups = {g: [] for g in GROUPS}
+def build_results(picks, prices):
+    """picks: rows of picks/<Q>.csv. prices: PRICE_COLUMNS rows. Returns the frozen rows of results/<Q>.csv: one per
+    pick, in pick-file order."""
     for p in prices:
-        g = p.get("group", "")
-        if g not in GROUPS:
-            raise EvaluationError("%s: unknown group %r (pick or sp500ew)" % (p.get("ticker"), g))
-        groups[g].append(p)
+        if p.get("group", "") not in GROUPS:
+            raise EvaluationError("%s: unknown group %r (pick)" % (p.get("ticker"), p.get("group", "")))
     entry_date, exit_date = window_of(prices, "prices")
+    by_isin = {}
+    for p in prices:
+        if p["isin"] in by_isin:
+            raise EvaluationError("%s: two pick price rows" % p["isin"])
+        by_isin[p["isin"]] = p
+    want = [x["isin"] for x in picks]
+    missing = [w for w in want if w not in by_isin]
+    if missing:
+        raise EvaluationError("no pick price row for: %s" % ", ".join(missing[:10]))
+    extra = sorted(set(by_isin) - set(want))
+    if extra:
+        raise EvaluationError("pick price rows for names not in the list: %s" % ", ".join(extra[:10]))
 
-    def keyed(rows, key, what):
-        out = {}
-        for p in rows:
-            if p[key] in out:
-                raise EvaluationError("%s: two %s price rows" % (p[key], what))
-            out[p[key]] = p
-        return out
-
-    def same_set(have, want, what):
-        missing = [w for w in want if w not in have]
-        if missing:
-            raise EvaluationError("no %s price row for: %s" % (what, ", ".join(missing[:10])))
-        extra = sorted(set(have) - set(want))
-        if extra:
-            raise EvaluationError("%s price rows for names not in the list: %s" % (what, ", ".join(extra[:10])))
-
-    def frozen(p, columns=RESULT_COLUMNS):
+    def frozen(p):
         ret = member_return(p, exit_date)  # checks the status first
-        late = p["status"] in ("late entry", "trading ceased") and p["entry_date"] > entry_date
+        late = p["status"] in ("late entry",) + CEASED and p["entry_date"] > entry_date
         if not p["status"].startswith("zero:") and p["entry_date"] != entry_date and not late:
             raise EvaluationError("%s: entry date %s is not the portfolio entry %s" % (p["ticker"], p["entry_date"], entry_date))
-        if "market_value" in columns:
-            market_value(p)
-        row = {c: p.get(c, "") for c in columns}
+        if p.get("in_sp500") not in ("0", "1"):
+            raise EvaluationError("%s: in_sp500 must be 1 or 0" % p["ticker"])
+        row = {c: p.get(c, "") for c in RESULT_COLUMNS}
         row["total_return"] = r6(ret)
         return row
 
-    by_isin = keyed(groups["pick"], "isin", "pick")
-    same_set(by_isin, [x["isin"] for x in picks], "pick")
-    by_sym = keyed(groups["sp500ew"], "ticker", "S&P 500 member")
-    same_set(by_sym, [m["symbol"] for m in members], "S&P 500 member")
-    return ([frozen(by_isin[x["isin"]]) for x in picks],
-            [frozen(by_sym[m["symbol"]], MEMBER_RESULT_COLUMNS) for m in members])
+    return [frozen(by_isin[w]) for w in want]
 
 
 def mean_return(rows, label, what, exit_date):
@@ -226,23 +185,22 @@ def mean_return(rows, label, what, exit_date):
     return sum(float(r["total_return"]) for r in rows) / len(rows)
 
 
-def size_weighted_return(rows):
-    """The returns weighted by the market value at the close before the quarter (mean_return checks the returns)."""
-    weights = [market_value(r) for r in rows]
-    return sum(w * float(r["total_return"]) for w, r in zip(weights, rows)) / sum(weights)
-
-
-def eligible_figures(label, eligible, names):
-    """The all-eligible figures given at close or committed in results/summary.csv, checked for form only."""
-    if not eligible or any(eligible.get(c, "") == "" for c in ELIGIBLE_COLUMNS):
-        raise EvaluationError("%s: no all-eligible figures (--eligible <names>,<equal-weight return>,<by-size return>)" % label)
-    n = eligible["eligible_names"]
-    if not re.match(r"^[1-9]\d*$", n) or int(n) < names:
-        raise EvaluationError("%s: %s eligible companies, fewer than the %d picks, or not a whole number" % (label, n, names))
-    out = {"eligible_names": n}
-    for c in ELIGIBLE_COLUMNS[1:]:
+def benchmark_figures(label, bench, names):
+    """The benchmark figures given at close or committed in results/summary.csv, checked for form only."""
+    if not bench or any(bench.get(c, "") == "" for c in BENCHMARK_COLUMNS):
+        raise EvaluationError("%s: no benchmark figures (--benchmarks <universe names>,<universe return>,<S&P 500 names>,<S&P 500 return>)" % label)
+    out = {}
+    for c in ("universe_names", "sp500_names"):
+        if not re.match(r"^[1-9]\d*$", bench[c]):
+            raise EvaluationError("%s: %s is not a whole number" % (label, c))
+        out[c] = bench[c]
+    if int(out["universe_names"]) < names:
+        raise EvaluationError("%s: %s companies of $300M or more, fewer than the %d picks" % (label, out["universe_names"], names))
+    if not SP500_NAMES[0] <= int(out["sp500_names"]) <= SP500_NAMES[1]:
+        raise EvaluationError("%s: %s S&P 500 members, not %d to %d" % (label, out["sp500_names"], SP500_NAMES[0], SP500_NAMES[1]))
+    for c in ("universe_return", "sp500_return"):
         try:
-            v = float(eligible[c])
+            v = float(bench[c])
         except (TypeError, ValueError):
             raise EvaluationError("%s: %s is not a number" % (label, c))
         if not (math.isfinite(v) and v > -1.0):
@@ -251,33 +209,34 @@ def eligible_figures(label, eligible, names):
     return out
 
 
-def summarize(label, results, ew, chosen, revealed, eligible):
-    """One summary row without the chained columns. results: results/<Q>.csv rows; ew: results/<Q>.sp500ew.csv rows;
-    eligible: {eligible_names, eligible_return, eligible_return_by_size}."""
-    entry_date, exit_date = window_of(results + ew, label)
-    ret = mean_return(results, label, "pick", exit_date)
-    ewr = mean_return(ew, label, "S&P 500 member", exit_date)
-    ret_size, sp = r6(size_weighted_return(results)), r6(size_weighted_return(ew))
-    el = eligible_figures(label, eligible, len(results))
-    row = {"portfolio": label, "chosen": chosen, "revealed": revealed, "entry_date": entry_date, "exit_date": exit_date,
-           "names": str(len(results)), "return": r6(ret), "sp500ew_names": str(len(ew)), "sp500ew_return": r6(ewr),
-           "excess_vs_sp500ew": r6(float(r6(ret)) - float(r6(ewr))), "sp500_return": sp,
-           "return_by_size": ret_size, "excess_by_size": r6(float(ret_size) - float(sp))}
-    row.update(el)
-    row["excess_vs_eligible"] = r6(float(r6(ret)) - float(el["eligible_return"]))
-    row["excess_vs_eligible_by_size"] = r6(float(ret_size) - float(el["eligible_return_by_size"]))
-    return row
+def summarize(label, results, chosen, revealed, bench):
+    """One summary row without the chained columns. results: results/<Q>.csv rows; bench: the benchmark figures."""
+    entry_date, exit_date = window_of(results, label)
+    ret = r6(mean_return(results, label, "pick", exit_date))
+    inside = [r for r in results if r["in_sp500"] == "1"]
+    if not inside:
+        raise EvaluationError("%s: no pick is an S&P 500 member; comparison 2 has no portfolio. A human must decide." % label)
+    spp = r6(mean_return(inside, label, "pick", exit_date))
+    b = benchmark_figures(label, bench, len(results))
+    return {"portfolio": label, "chosen": chosen, "revealed": revealed, "entry_date": entry_date, "exit_date": exit_date,
+            "names": str(len(results)), "return": ret, "universe_names": b["universe_names"], "universe_return": b["universe_return"],
+            "excess_vs_universe": r6(float(ret) - float(b["universe_return"])),
+            "sp500_picks": str(len(inside)), "sp500_picks_return": spp, "sp500_names": b["sp500_names"], "sp500_return": b["sp500_return"],
+            "excess_vs_sp500": r6(float(spp) - float(b["sp500_return"]))}
 
 
 def chain(rows, late=None):
-    """Add the cumulative columns. Portfolios do not overlap, so values compound quarter after quarter.
-    Each portfolio exits at the last close of its quarter and the next one enters at the first open
-    of the next quarter: after the previous exit, and within a week of the formation day.
-    late: {portfolio: entry_date} of the portfolios sealed late. Such a portfolio enters on its sealed
+    """Add the cumulative columns: the growth of $1 of each side, and the quarters won (excess above 0) of each comparison.
+    Portfolios do not overlap, so values compound quarter after quarter. Each portfolio exits at the last close of its
+    quarter and the next one enters at the first open of the next quarter: after the previous exit, and within a week of
+    the formation day. late: {portfolio: entry_date} of the portfolios sealed late. Such a portfolio enters on its sealed
     entry day, which may be any day of its quarter (cash at 0% from the formation day until then)."""
     late = late or {}
     rows = sorted(rows, key=lambda r: r["portfolio"])
-    g = ew = sp = gs = el = els = 1.0
+    g = {"cumulative_growth_of_1": 1.0, "cumulative_universe": 1.0, "cumulative_sp500_picks": 1.0, "cumulative_sp500": 1.0}
+    src = {"cumulative_growth_of_1": "return", "cumulative_universe": "universe_return",
+           "cumulative_sp500_picks": "sp500_picks_return", "cumulative_sp500": "sp500_return"}
+    won_u = won_s = 0
     prev = None
     for r in rows:
         if prev is not None:
@@ -291,15 +250,12 @@ def chain(rows, late=None):
             if not ok:
                 raise EvaluationError("%s enters on %s, but %s exits on %s: the chain has a gap or an overlap"
                                       % (r["portfolio"], r["entry_date"], prev["portfolio"], prev["exit_date"]))
-        g = float(r6(g * (1 + float(r["return"]))))
-        ew = float(r6(ew * (1 + float(r["sp500ew_return"]))))
-        sp = float(r6(sp * (1 + float(r["sp500_return"]))))
-        r["cumulative_growth_of_1"], r["cumulative_sp500ew"], r["cumulative_sp500"] = r6(g), r6(ew), r6(sp)
-        if "return_by_size" in r:
-            gs = float(r6(gs * (1 + float(r["return_by_size"]))))
-            el = float(r6(el * (1 + float(r["eligible_return"]))))
-            els = float(r6(els * (1 + float(r["eligible_return_by_size"]))))
-            r["cumulative_by_size"], r["cumulative_eligible"], r["cumulative_eligible_by_size"] = r6(gs), r6(el), r6(els)
+        for k in g:
+            g[k] = float(r6(g[k] * (1 + float(r[src[k]]))))
+            r[k] = r6(g[k])
+        won_u += float(r["excess_vs_universe"]) > 0
+        won_s += float(r["excess_vs_sp500"]) > 0
+        r["quarters_won_vs_universe"], r["quarters_won_vs_sp500"] = str(won_u), str(won_s)
         prev = r
     return rows
 
@@ -355,33 +311,6 @@ def late_entries(root):
     return out
 
 
-def members_of(root, label):
-    """benchmarks/<Q>.sp500.csv, checked: its columns, about 500 members, no symbol twice, one page version number,
-    and, for a seal made under methodology 1.1 or later (from 2027-Q1), the sp500= and sp500_rev= of the seal."""
-    path = os.path.join(root, "benchmarks", label + ".sp500.csv")
-    if not os.path.exists(path):
-        raise EvaluationError("%s: no benchmarks/%s.sp500.csv (the S&P 500 members of the formation day)" % (label, label))
-    rows = read_csv(path)
-    if not rows or list(rows[0].keys()) != MEMBER_COLUMNS:
-        raise EvaluationError("benchmarks/%s.sp500.csv: the columns must be %s" % (label, ",".join(MEMBER_COLUMNS)))
-    if not SP500_ROWS[0] <= len(rows) <= SP500_ROWS[1]:
-        raise EvaluationError("benchmarks/%s.sp500.csv: %d members, not %d to %d" % (label, len(rows), SP500_ROWS[0], SP500_ROWS[1]))
-    syms = [r["symbol"] for r in rows]
-    if len(set(syms)) != len(syms) or not all(syms):
-        raise EvaluationError("benchmarks/%s.sp500.csv: a symbol is empty or listed twice" % label)
-    revs = set(r["wikipedia_revision"] for r in rows)
-    rev = revs.pop() if len(revs) == 1 else ""
-    if not re.match(r"^\d+$", rev):
-        raise EvaluationError("benchmarks/%s.sp500.csv: one page version number on every row" % label)
-    f = seal_fields(root, label) if os.path.exists(os.path.join(root, "seals", label + ".seal")) else {}
-    if f and f.get("methodology") != "1.0":
-        if sha256_file(path) != f.get("sp500"):
-            raise EvaluationError("benchmarks/%s.sp500.csv does not match the sp500= fingerprint of its seal" % label)
-        if f.get("sp500_rev") != rev:
-            raise EvaluationError("benchmarks/%s.sp500.csv is page version %s, the seal says %s" % (label, rev, f.get("sp500_rev")))
-    return rows
-
-
 def chosen_cell(chosen, label, late):
     return "%s, sealed late (entry %s)" % (chosen, late[label]) if label in late else chosen
 
@@ -402,28 +331,20 @@ def closed_labels(root):
     return sorted(f[:-4] for f in (os.listdir(d) if os.path.isdir(d) else []) if re.match(r"^\d{4}-Q[1-4]\.csv$", f))
 
 
-def compute_summary(root, revealed, eligible=None):
-    """revealed: {label: date}; eligible: {label: the all-eligible figures}. Taken from the committed summary, or given
-    by --close."""
-    eligible = eligible or {}
+def compute_summary(root, revealed, bench=None):
+    """revealed: {label: date}; bench: {label: the benchmark figures}, from the committed summary or given by --close."""
+    bench = bench or {}
     chosen = seals(root)
     late = late_entries(root)
-    closed = closed_labels(root)
-    for label in seal_labels(root):  # from 2027-Q1 the member list is published with the seal and must match it
-        if label not in closed and seal_fields(root, label).get("methodology") != "1.0":
-            members_of(root, label)
     rows = []
-    for label in closed:
+    for label in closed_labels(root):
         if label not in revealed:
             raise EvaluationError("%s: no reveal date" % label)
-        ew_path = os.path.join(root, "results", label + ".sp500ew.csv")
-        if not os.path.exists(ew_path):
-            raise EvaluationError("%s: results/%s.sp500ew.csv is missing" % (label, label))
-        ew = read_csv(ew_path)
-        if [r["ticker"] for r in ew] != [m["symbol"] for m in members_of(root, label)]:
-            raise EvaluationError("%s: results/%s.sp500ew.csv does not list the members of benchmarks/%s.sp500.csv" % (label, label, label))
-        row = summarize(label, read_csv(os.path.join(root, "results", label + ".csv")), ew, chosen.get(label, ""), revealed[label],
-                        eligible.get(label))
+        picks = read_csv(os.path.join(root, "picks", label + ".csv"))
+        results = read_csv(os.path.join(root, "results", label + ".csv"))
+        if [r["isin"] for r in results] != [p["isin"] for p in picks]:
+            raise EvaluationError("%s: results/%s.csv does not list the picks of picks/%s.csv" % (label, label, label))
+        row = summarize(label, results, chosen.get(label, ""), revealed[label], bench.get(label))
         if label in late and row["entry_date"] != late[label]:
             raise EvaluationError("%s was sealed late with entry %s, but its results enter on %s" % (label, late[label], row["entry_date"]))
         rows.append(row)
@@ -434,42 +355,41 @@ def pct(x):
     return "%+.2f%%" % (float(x) * 100)
 
 
-TABLES = (("Equal weight", LABEL, ("return", "sp500ew_return", "excess_vs_sp500ew", "eligible_return", "excess_vs_eligible")),
-          ("By size", LABEL_SIZE, ("return_by_size", "sp500_return", "excess_by_size", "eligible_return_by_size",
-                                   "excess_vs_eligible_by_size")))
+TABLES = (("All picks against %s" % UNIVERSE_LABEL, ("names", "return", "universe_names", "universe_return", "excess_vs_universe")),
+          ("Picks in the S&P 500 against %s" % SP500_LABEL, ("sp500_picks", "sp500_picks_return", "sp500_names", "sp500_return", "excess_vs_sp500")))
 
 
 def results_block(summary, root):
-    """Two tables, one for each way of weighting (METHODOLOGY section 4), then the since-launch lines."""
+    """Two tables, one for each comparison (METHODOLOGY section 5), then the since-launch lines."""
     late = late_entries(root)
     closed = set(r["portfolio"] for r in summary)
     out = []
-    for title, bench, cols in TABLES:
-        header = ["**%s**" % title, "",
-                  "| Portfolio | Chosen | Fingerprint | Revealed | Return | %s | Excess vs %s | All eligible | Excess vs all eligible | Note |" % (bench, bench),
-                  "|---|---|---|---|---|---|---|---|---|---|"]
+    for title, cols in TABLES:
+        out += ["**%s**" % title, "",
+                "| Portfolio | Chosen | Fingerprint | Revealed | Picks | Return | Benchmark companies | Benchmark return | Excess | Note |",
+                "|---|---|---|---|---|---|---|---|---|---|"]
         lines = []
         for r in summary:
             note = "notes/%s.md" % r["portfolio"]
+            figures = [r[cols[0]], pct(r[cols[1]]), r[cols[2]], pct(r[cols[3]]), pct(r[cols[4]])]
             lines.append("| [%s](results/%s.csv) | %s | %s | %s | %s | %s |" % (
                 r["portfolio"], r["portfolio"], chosen_cell(r["chosen"], r["portfolio"], late), fingerprint_cell(root, r["portfolio"]), r["revealed"],
-                " | ".join(pct(r[c]) for c in cols),
-                "[note](%s)" % note if os.path.exists(os.path.join(root, note)) else "-"))
+                " | ".join(figures), "[note](%s)" % note if os.path.exists(os.path.join(root, note)) else "-"))
         for label, chosen in sorted(seals(root).items()):
             if label in closed:
                 continue  # an open quarter shows no figures (METHODOLOGY section 6)
             lines.append("| %s | %s | %s | due %s | - | - | - | - | - | - |" % (label, chosen_cell(chosen, label, late), fingerprint_cell(root, label), formation_of(quarter_shift(label, 1))))
         # Newest first: the open quarter, then the latest closed one. Rows sort by portfolio label.
-        out += header + sorted(lines, key=lambda l: l.split("|")[1].strip().strip("[").split("]")[0], reverse=True) + [""]
+        out += sorted(lines, key=lambda l: l.split("|")[1].strip().strip("[").split("]")[0], reverse=True) + [""]
     if summary:
-        last = summary[-1]
-        out.append("Since launch, equal weight: $1 in the record is now $%.2f. In the %s: $%.2f. In all eligible companies: $%.2f." % (
-            float(last["cumulative_growth_of_1"]), LABEL, float(last["cumulative_sp500ew"]), float(last["cumulative_eligible"])))
+        last, n = summary[-1], len(summary)
+        out.append("Since launch, all picks: $1 is now $%.2f. In %s: $%.2f. Quarters won: %s of %d." % (
+            float(last["cumulative_growth_of_1"]), UNIVERSE_LABEL, float(last["cumulative_universe"]), last["quarters_won_vs_universe"], n))
         out.append("")
-        out.append("Since launch, by size: $1 in the record is now $%.2f. In the %s: $%.2f. In all eligible companies: $%.2f." % (
-            float(last["cumulative_by_size"]), LABEL_SIZE, float(last["cumulative_sp500"]), float(last["cumulative_eligible_by_size"])))
+        out.append("Since launch, picks in the S&P 500: $1 is now $%.2f. In %s: $%.2f. Quarters won: %s of %d." % (
+            float(last["cumulative_sp500_picks"]), SP500_LABEL, float(last["cumulative_sp500"]), last["quarters_won_vs_sp500"], n))
         out.append("")
-        out.append("![Growth of $1: the MonkScore 90+ record and its benchmarks, at equal weight and by size, one point for each closed quarter](results/equity.svg)")
+        out.append("![Growth of $1 for each comparison, at equal weight, one point for each closed quarter](results/equity.svg)")
     else:
         out.append("Since launch: no portfolio has closed yet.")
     return "\n".join(out)
@@ -479,8 +399,8 @@ def results_block(summary, root):
 
 SVG_W, SVG_H = 720, 360
 SVG_LEFT, SVG_RIGHT, SVG_TOP, SVG_BOTTOM = 72, 64, 56, 56
-RECORD_COLOR, BENCH_COLOR, ELIGIBLE_COLOR = "#2a78d6", "#eb6834", "#8a6d3b"
-DASH, DOT = ' stroke-dasharray="6 4"', ' stroke-dasharray="2 4"'
+RECORD_COLOR, BENCH_COLOR = "#2a78d6", "#eb6834"
+DASH = ' stroke-dasharray="6 4"'
 
 
 def nice_step(span):
@@ -491,20 +411,20 @@ def nice_step(span):
 
 
 def equity_svg(summary):
-    """Growth of $1 in two panels on one scale: equal weight (the record, the S&P 500 equal weight, all eligible) and by
-    size (the record, the S&P 500, all eligible). One point per closed quarter, from 1.00.
+    """Growth of $1 in two panels on one scale, one for each comparison: all picks and all US shares of $300M or more;
+    the picks in the S&P 500 and the S&P 500 (equal weight). One point per closed quarter, from 1.00.
     Plain SVG: no script, no external font. The same summary always gives the same bytes."""
     labels = ["Start"] + [r["portfolio"] for r in summary]
 
     def col(k):
         return [1.0] + [float(r[k]) for r in summary]
 
-    panels = (("Equal weight", ((col("cumulative_growth_of_1"), RECORD_COLOR, "", "MonkScore 90+ record"),
-                                (col("cumulative_sp500ew"), BENCH_COLOR, DASH, "S&amp;P 500 equal weight"),
-                                (col("cumulative_eligible"), ELIGIBLE_COLOR, DOT, "All eligible"))),
-              ("By size", ((col("cumulative_by_size"), RECORD_COLOR, "", "MonkScore 90+ record"),
-                           (col("cumulative_sp500"), BENCH_COLOR, DASH, "S&amp;P 500"),
-                           (col("cumulative_eligible_by_size"), ELIGIBLE_COLOR, DOT, "All eligible"))))
+    panels = (("All picks against all US shares of $300M or more",
+               ((col("cumulative_growth_of_1"), RECORD_COLOR, "", "All picks"),
+                (col("cumulative_universe"), BENCH_COLOR, DASH, "All US shares of $300M or more"))),
+              ("Picks in the S&amp;P 500 against the S&amp;P 500 (equal weight)",
+               ((col("cumulative_sp500_picks"), RECORD_COLOR, "", "Picks in the S&amp;P 500"),
+                (col("cumulative_sp500"), BENCH_COLOR, DASH, "S&amp;P 500 (equal weight)"))))
     every = [v for _, lines in panels for values, _, _, _ in lines for v in values]
     step = nice_step(max(every) - min(every) or 0.1)
     lo = math.floor(min(every) / step + 1e-9) * step
@@ -519,8 +439,8 @@ def equity_svg(summary):
 
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" '
            'font-family="sans-serif" font-size="12" role="img" aria-labelledby="t">' % (SVG_W, 2 * SVG_H, SVG_W, 2 * SVG_H),
-           '<title id="t">Growth of $1 by closed quarter. Equal weight: MonkScore 90+ record, S&amp;P 500 equal weight and '
-           'all eligible companies. By size: MonkScore 90+ record, S&amp;P 500 and all eligible companies</title>',
+           '<title id="t">Growth of $1 by closed quarter, at equal weight. All picks against all US shares of $300M or more; '
+           'picks in the S&amp;P 500 against the S&amp;P 500</title>',
            '<rect width="%d" height="%d" fill="#fcfcfb"/>' % (SVG_W, 2 * SVG_H)]
     ticks = int(round((hi - lo) / step))
     for p, (title, lines) in enumerate(panels):
@@ -541,14 +461,14 @@ def equity_svg(summary):
                    % (SVG_LEFT + pw / 2, oy + SVG_H - 12))
         out.append('<text x="16" y="%.1f" text-anchor="middle" fill="#0b0b0b" transform="rotate(-90 16 %.1f)">Growth of $1</text>'
                    % (oy + SVG_TOP + ph / 2, oy + SVG_TOP + ph / 2))
-        for values, color, dash, _ in reversed(lines):  # the record last, on top
+        for values, color, dash, _ in reversed(lines):  # the picks last, on top
             pts = " ".join("%.1f,%.1f" % (x(i), y(v)) for i, v in enumerate(values))
             out.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="2"%s/>' % (pts, color, dash))
             for i, v in enumerate(values):
                 out.append('<circle cx="%.1f" cy="%.1f" r="4" fill="%s" stroke="#fcfcfb" stroke-width="2"/>' % (x(i), y(v), color))
             out.append('<text x="%.1f" y="%.1f" fill="#0b0b0b">$%.2f</text>' % (x(n - 1) + 10, y(values[-1]) + 4, values[-1]))
         for k, (_, color, dash, name) in enumerate(lines):
-            lx, ly = SVG_LEFT + k * 200, oy + 40
+            lx, ly = SVG_LEFT + k * 280, oy + 40
             out.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="2"%s/>' % (lx, ly, lx + 24, ly, color, dash))
             out.append('<text x="%d" y="%d" fill="#0b0b0b">%s</text>' % (lx + 30, ly + 4, name))
     out.append("</svg>")
@@ -568,16 +488,16 @@ def committed_revealed(root):
     return ({r["portfolio"]: r["revealed"] for r in read_csv(p)}, read_csv(p)) if os.path.exists(p) else ({}, [])
 
 
-def committed_eligible(old):
-    """The all-eligible figures of the committed summary: this script cannot make them (METHODOLOGY section 6)."""
-    return {r["portfolio"]: {c: r.get(c, "") for c in ELIGIBLE_COLUMNS} for r in old}
+def committed_benchmarks(old):
+    """The benchmark figures of the committed summary: this script cannot make them (METHODOLOGY section 5)."""
+    return {r["portfolio"]: {c: r.get(c, "") for c in BENCHMARK_COLUMNS} for r in old}
 
 
-def parse_eligible(text):
+def parse_benchmarks(text):
     parts = (text or "").split(",")
-    if len(parts) != 3:
-        raise EvaluationError("--eligible needs <names>,<equal-weight return>,<by-size return>")
-    return dict(zip(ELIGIBLE_COLUMNS, (s.strip() for s in parts)))
+    if len(parts) != len(BENCHMARK_COLUMNS):
+        raise EvaluationError("--benchmarks needs <universe names>,<universe return>,<S&P 500 names>,<S&P 500 return>")
+    return dict(zip(BENCHMARK_COLUMNS, (s.strip() for s in parts)))
 
 
 def main(argv=None):
@@ -586,31 +506,29 @@ def main(argv=None):
     ap.add_argument("--close")
     ap.add_argument("--prices")
     ap.add_argument("--revealed")
-    ap.add_argument("--eligible")
+    ap.add_argument("--benchmarks")
     ap.add_argument("--root", default=ROOT)
     a = ap.parse_args(argv)
     root = a.root
     revealed, old = committed_revealed(root)
-    eligible = committed_eligible(old)
+    bench = committed_benchmarks(old)
     try:
         if a.close:
-            if not (a.prices and a.revealed and a.eligible):
-                raise EvaluationError("--close needs --prices, --revealed and --eligible")
-            eligible[a.close] = parse_eligible(a.eligible)
-            outs = [os.path.join(root, "results", a.close + x) for x in (".csv", ".sp500ew.csv")]
-            for out in outs:
-                if os.path.exists(out):
-                    raise EvaluationError("results/%s exists. A closed report never changes." % os.path.basename(out))
-            built = build_results(read_csv(os.path.join(root, "picks", a.close + ".csv")), read_csv(a.prices), members_of(root, a.close))
-            os.makedirs(os.path.dirname(outs[0]), exist_ok=True)
-            for out, rows, columns in zip(outs, built, (RESULT_COLUMNS, MEMBER_RESULT_COLUMNS)):
-                with open(out, "w", newline="", encoding="utf-8") as f:
-                    f.write(to_csv(rows, columns))
+            if not (a.prices and a.revealed and a.benchmarks):
+                raise EvaluationError("--close needs --prices, --revealed and --benchmarks")
+            bench[a.close] = parse_benchmarks(a.benchmarks)
+            out = os.path.join(root, "results", a.close + ".csv")
+            if os.path.exists(out):
+                raise EvaluationError("results/%s exists. A closed report never changes." % os.path.basename(out))
+            built = build_results(read_csv(os.path.join(root, "picks", a.close + ".csv")), read_csv(a.prices))
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            with open(out, "w", newline="", encoding="utf-8") as f:
+                f.write(to_csv(built, RESULT_COLUMNS))
             revealed[a.close] = a.revealed
             a.write = True
-        summary = compute_summary(root, revealed, eligible)
+        summary = compute_summary(root, revealed, bench)
         for o, n in zip(old, summary):  # summary.csv is append-only
-            if any(o[c] != n[c] for c in SUMMARY_COLUMNS):
+            if any(o.get(c) != n[c] for c in SUMMARY_COLUMNS):
                 raise EvaluationError("results/summary.csv row %s would change. It is append-only." % o["portfolio"])
         summary_text = to_csv(summary, SUMMARY_COLUMNS)
         readme = readme_with(root, results_block(summary, root))
