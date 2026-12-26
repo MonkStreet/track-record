@@ -1,5 +1,6 @@
 """Tests for evaluate.py on a planted example. Run: python scripts/test_evaluate.py"""
 
+import hashlib
 import os
 import shutil
 import tempfile
@@ -33,13 +34,15 @@ def write(root, rel, text):
     return path
 
 
-SHA = "0" * 64
+PICKS_TEXT = "ticker,isin\n" + "".join("%s,%s\n" % (p["ticker"], p["isin"]) for p in PICKS)
+SHA = hashlib.sha256(PICKS_TEXT.encode("utf-8")).hexdigest()  # the planted seal is the seal of the planted list
+FP = SHA[:8]
 ON_TIME = "sha256=%s file=picks/2026-Q4.csv formation=2026-10-01 names=4 model=3.9.17 methodology=1.0\n" % SHA
 LATE = "sha256=%s file=picks/2026-Q4.csv formation=2026-10-07 names=4 model=3.9.17 methodology=1.0 sealed=late entry_date=2026-10-08\n" % SHA
 
 
 def plant_repo(root, seal):
-    write(root, "picks/2026-Q4.csv", "ticker,isin\n" + "".join("%s,%s\n" % (p["ticker"], p["isin"]) for p in PICKS))
+    write(root, "picks/2026-Q4.csv", PICKS_TEXT)
     write(root, "seals/2026-Q4.seal", seal)
     write(root, "README.md", "x\n%s\n%s\n" % (E.START, E.END))
 
@@ -188,6 +191,34 @@ class Chain(unittest.TestCase):
             with self.assertRaisesRegex(E.EvaluationError, why):
                 E.chain([summary_row("2026-Q4", "2026-10-01", "2026-12-31", "0.1", "0"), second])
 
+    def test_red_a_list_that_is_not_the_sealed_list(self):
+        # A list that is not the sealed list (a changed byte, a wrong names=, a seal of another file) is refused at close
+        # and at every later check.
+        for picks_text, seal in ((PICKS_TEXT.replace("NYSE:DDD", "NYSE:DDE"), ON_TIME),                 # a changed list
+                                 (PICKS_TEXT.replace("\n", "\r\n"), ON_TIME),                          # the same list saved again with CRLF
+                                 (PICKS_TEXT, ON_TIME.replace("names=4", "names=5")),                    # the seal counts another list
+                                 (PICKS_TEXT, ON_TIME.replace("file=picks/2026-Q4.csv", "file=picks/x.csv"))):
+            root = tempfile.mkdtemp()
+            try:
+                plant_repo(root, seal)
+                write(root, "picks/2026-Q4.csv", picks_text)
+                p = write(root, "prices.csv", E.to_csv(prices(), E.PRICE_COLUMNS))
+                self.assertEqual(E.main(["--root", root, "--close", "2026-Q4", "--prices", p, "--revealed", "2027-01-04", "--benchmarks", BENCH_ARG]), 1)
+                self.assertFalse(os.path.exists(os.path.join(root, "results", "2026-Q4.csv")))
+            finally:
+                shutil.rmtree(root)
+        # and a list swapped after a clean close is caught by the plain check
+        root = tempfile.mkdtemp()
+        try:
+            plant_repo(root, ON_TIME)
+            p = write(root, "prices.csv", E.to_csv(prices(), E.PRICE_COLUMNS))
+            self.assertEqual(E.main(["--root", root, "--close", "2026-Q4", "--prices", p, "--revealed", "2027-01-04", "--benchmarks", BENCH_ARG]), 0)
+            self.assertEqual(E.main(["--root", root]), 0)
+            write(root, "picks/2026-Q4.csv", PICKS_TEXT.replace("NYSE:DDD", "NYSE:DDE"))
+            self.assertEqual(E.main(["--root", root]), 1)
+        finally:
+            shutil.rmtree(root)
+
     def test_green_and_red_a_whole_close_from_the_committed_files(self):
         root = tempfile.mkdtemp()
         try:
@@ -204,8 +235,8 @@ class Chain(unittest.TestCase):
             text = E.read_text(sp)
             self.assertEqual(text.split("\n")[0], ",".join(E.SUMMARY_COLUMNS))
             readme = E.read_text(os.path.join(root, "README.md"))
-            self.assertIn("| [2026-Q4](results/2026-Q4.csv) | 2026-10-01 | [`00000000`](seals/2026-Q4.seal) | 2027-01-04 | 4 | -18.75% | 3500 | +1.00% | -19.75% | - |", readme)
-            self.assertIn("| [2026-Q4](results/2026-Q4.csv) | 2026-10-01 | [`00000000`](seals/2026-Q4.seal) | 2027-01-04 | 2 | +0.00% | 503 | +2.00% | -2.00% | - |", readme)
+            self.assertIn("| [2026-Q4](results/2026-Q4.csv) | 2026-10-01 | [`FPX`](seals/2026-Q4.seal) | 2027-01-04 | 4 | -18.75% | 3500 | +1.00% | -19.75% | - |".replace("FPX", FP), readme)
+            self.assertIn("| [2026-Q4](results/2026-Q4.csv) | 2026-10-01 | [`FPX`](seals/2026-Q4.seal) | 2027-01-04 | 2 | +0.00% | 503 | +2.00% | -2.00% | - |".replace("FPX", FP), readme)
             self.assertIn("Since launch, all picks: $1 is now $0.81. In all US shares of $300M or more: $1.01. Quarters won: 0 of 1.", readme)
             for planted in (("0.812500", "0.900000"), (",3500,0.010000,", ",3500,0.020000,"), (",-0.187500,", ",-0.180000,")):
                 with open(sp, "w", encoding="utf-8") as f:
@@ -254,13 +285,13 @@ class SealedLate(unittest.TestCase):
         write(self.root, "README.md", "x\n%s\n%s\n" % (E.START, E.END))
         write(self.root, "seals/2026-Q4.seal", LATE)
         self.assertEqual(E.main(["--root", self.root, "--write"]), 0)
-        self.assertIn("| 2026-Q4 | 2026-10-07, sealed late (entry 2026-10-08) | [`00000000`](seals/2026-Q4.seal) | due 2027-01-01 | - | - | - | - | - | - |", self.readme())
+        self.assertIn("| 2026-Q4 | 2026-10-07, sealed late (entry 2026-10-08) | [`FPX`](seals/2026-Q4.seal) | due 2027-01-01 | - | - | - | - | - | - |".replace("FPX", FP), self.readme())
 
     def test_green_a_1_4_seal_names_the_picks_only(self):
         write(self.root, "README.md", "x\n%s\n%s\n" % (E.START, E.END))
         write(self.root, "seals/2027-Q1.seal", "sha256=%s file=picks/2027-Q1.csv formation=2027-01-01 names=4 model=3.11.2 methodology=1.4\n" % SHA)
         self.assertEqual(E.main(["--root", self.root, "--write"]), 0)
-        self.assertIn("| 2027-Q1 | 2027-01-01 | [`00000000`](seals/2027-Q1.seal) | due 2027-04-01 | - | - | - | - | - | - |", self.readme())
+        self.assertIn("| 2027-Q1 | 2027-01-01 | [`FPX`](seals/2027-Q1.seal) | due 2027-04-01 | - | - | - | - | - | - |".replace("FPX", FP), self.readme())
 
     def test_green_a_closed_late_portfolio_enters_on_its_day_and_is_marked(self):
         self.assertEqual(self.close(LATE, "2026-10-08"), 0)

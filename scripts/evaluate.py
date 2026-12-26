@@ -37,6 +37,7 @@ written (rounded) returns, so anyone can check them from results/summary.csv alo
 
 import argparse
 import csv
+import hashlib
 import io
 import math
 import os
@@ -291,6 +292,24 @@ def seal_fields(root, label):
     return dict(re.findall(r"(\w+)=(\S+)", read_text(os.path.join(root, "seals", label + ".seal"))))
 
 
+def check_against_seal(root, label, names):
+    """The revealed list is the sealed list: the SHA-256 of the bytes of picks/<Q>.csv equals sha256= of seals/<Q>.seal, the seal
+    names that file, and names= equals the number of picks. Otherwise every figure would be about another list."""
+    path = os.path.join(root, "seals", label + ".seal")
+    if not os.path.exists(path):
+        raise EvaluationError("%s: no seal (seals/%s.seal)" % (label, label))
+    seal = seal_fields(root, label)
+    with open(os.path.join(root, "picks", label + ".csv"), "rb") as f:
+        got = hashlib.sha256(f.read()).hexdigest()
+    if seal.get("sha256") != got:
+        raise EvaluationError("%s: picks/%s.csv has SHA-256 %s, but its seal says %s. It is not the sealed list."
+                              % (label, label, got, seal.get("sha256")))
+    if seal.get("file") != "picks/%s.csv" % label:
+        raise EvaluationError("%s: the seal names the file %s, not picks/%s.csv" % (label, seal.get("file"), label))
+    if seal.get("names") != str(names):
+        raise EvaluationError("%s: the seal says names=%s, but picks/%s.csv has %d" % (label, seal.get("names"), label, names))
+
+
 def seals(root):
     return {label: seal_fields(root, label)["formation"] for label in seal_labels(root)}
 
@@ -341,6 +360,7 @@ def compute_summary(root, revealed, bench=None):
         if label not in revealed:
             raise EvaluationError("%s: no reveal date" % label)
         picks = read_csv(os.path.join(root, "picks", label + ".csv"))
+        check_against_seal(root, label, len(picks))
         results = read_csv(os.path.join(root, "results", label + ".csv"))
         if [r["isin"] for r in results] != [p["isin"] for p in picks]:
             raise EvaluationError("%s: results/%s.csv does not list the picks of picks/%s.csv" % (label, label, label))
@@ -520,7 +540,9 @@ def main(argv=None):
             out = os.path.join(root, "results", a.close + ".csv")
             if os.path.exists(out):
                 raise EvaluationError("results/%s exists. A closed report never changes." % os.path.basename(out))
-            built = build_results(read_csv(os.path.join(root, "picks", a.close + ".csv")), read_csv(a.prices))
+            picks = read_csv(os.path.join(root, "picks", a.close + ".csv"))
+            check_against_seal(root, a.close, len(picks))
+            built = build_results(picks, read_csv(a.prices))
             os.makedirs(os.path.dirname(out), exist_ok=True)
             with open(out, "w", newline="", encoding="utf-8") as f:
                 f.write(to_csv(built, RESULT_COLUMNS))
