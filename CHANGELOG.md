@@ -40,6 +40,14 @@ Each portfolio uses the MonkScore model in force on its formation day; its seal 
 
 | Date | Item | Version | Change |
 |---|---|---|---|
+| 2026-12-19 | Model | 3.11.8 | First published. |
+| 2026-12-18 | Model | 3.11.7 | First published. |
+| 2026-12-17 | Model | 3.11.6 | First published. |
+| 2026-12-16 | Model | 3.11.5 | First published. |
+| 2026-12-15 | Model | 3.11.4 | First published. |
+| 2026-12-11 | Model | 3.11.3 | First published. |
+| 2026-12-03 | Model | 3.11.2 | First published. |
+| 2026-11-11 | Model | 3.11.1 | First published. |
 | 2026-10-26 | Model | 3.11.0 | US peer groups now count each company once, by its ordinary US share. Banks and other financial companies are compared with their own kind in the widest peer groups. Several figures are now built the same way for every company. Price-based checks follow the trading calendar exactly. A US company is scored only when its full data is in. Some data fixes. Applies from 2027-Q1. |
 | 2026-10-22 | Model | 3.10.1 | Past and live scores now use the same timing for new financial statements. Peer groups are more stable. One risk check changes for financial companies. More data for Japanese companies, from their official filings (EDINET). Two data fixes. Applies from 2027-Q1. |
 | 2026-10-03 | Model | 3.10.0 | Peers now include only companies of $300M or more. Applies from 2027-Q1. |
