@@ -1,9 +1,11 @@
-# Methodology
+# Track Record Methodology
 
 Version 1.4. In force from 10 December 2026. [CHANGELOG.md](CHANGELOG.md) shows all versions.
 All times are New York time.
 
-## 1. Portfolio
+## How we select companies
+
+Our quarterly portfolios are constructed using MonkScore® and predefined eligibility and selection criteria.
 
 A company goes into the portfolio if it meets all four conditions on the day that we choose:
 
@@ -16,7 +18,11 @@ A company goes into the portfolio if it meets all four conditions on the day tha
 
 We use the market cap at the close before the quarter starts. We use the live score data on [app.monk.st](https://app.monk.st) at the time that we choose. We do not rank the companies. We do not limit the number of names. We do not use a tie-break.
 
-## 2. Seal and reveal
+A new model version applies only to later portfolios.
+
+## How we seal our selections
+
+Each portfolio is recorded using a cryptographic fingerprint that allows anyone to verify the original selections once they are revealed.
 
 We choose a portfolio on each formation day: 1 January, 1 April, 1 July and 1 October.
 
@@ -31,7 +37,7 @@ On the next formation day, we publish `picks/YYYY-QN.csv`. This file is byte for
 
 We seal a portfolio only if it has 150 to 600 names. If we do not seal on the first day, we seal later. Then the portfolio starts at the first 9:30 open after the fingerprint is public, and the results show "sealed late". We never skip a quarter.
 
-## 3. Returns
+## How we calculate performance
 
 The entry is the 9:30 open of the first US trading day of the quarter. The exit is the 16:00 close of the last US trading day of the quarter. We do not add names. We do not sell names early. We do not rebalance. The prices are adjusted for splits and dividends. We do not subtract costs.
 
@@ -53,23 +59,7 @@ Each company has the same weight.
 
 These rules apply in the same way to each pick and to each benchmark company. We never give a data gap a value of zero. We follow a ticker change through the ISIN.
 
-## 4. Benchmarks
-
-We make two comparisons. Both use equal weight and the same dates as the portfolio.
-
-**Comparison 1 (the main comparison):** all picks against all US common shares that meet these conditions:
-
-- The listing is NYSE or Nasdaq.
-- The market cap is $300M or more at the close before the quarter.
-- The share has a close on at least one of the last 5 US trading days before the formation day.
-
-The MonkScore of the company is not a condition. We do not include ETFs, funds, preferred shares, warrants, rights or units. A company that stops trading after the formation day stays in the benchmark.
-
-**Comparison 2:** the picks that are S&P 500 members on the formation day (column `in_sp500`) against all S&P 500 members. We use the Wikipedia page "List of S&P 500 companies" as it was at the start of the formation day.
-
-We make both benchmarks when the quarter ends, as they were on the formation day. We do not seal or publish the benchmark lists or their prices. For each benchmark, we publish the number of companies and the return.
-
-## 5. Results
+### Results files
 
 | File | When | Contents |
 |---|---|---|
@@ -82,11 +72,29 @@ We make both benchmarks when the quarter ends, as they were on the formation day
 
 After we commit them, `picks/`, `seals/*.seal` and `results/YYYY-QN.csv` never change. `results/summary.csv` only gets new rows. A `.seal.ots` proof changes one time, when Bitcoin confirms it. We correct errors in new commits and we record them in [ERRATA.md](ERRATA.md). We never force-push or rebase.
 
-## 6. Rule changes
+## How we calculate our benchmarks
 
-The rules are fixed. Each change gets a new methodology version, a reason and an entry in [CHANGELOG.md](CHANGELOG.md). We announce a change at least one full quarter before it applies. A change never applies to a sealed portfolio. A new model version applies only to later portfolios.
+We make two comparisons. Both use equal weight and the same dates as the portfolio.
 
-## 7. Disclaimers
+**Comparison 1 (the main comparison):** all picks against all US common shares that meet these conditions:
+
+- The listing is NYSE or Nasdaq.
+- The market cap is $300M or more at the close before the quarter.
+- The share has a close on at least one of the last 5 US trading days before the formation day.
+
+The MonkScore of the company is not a condition. We do not include ETFs, funds, preferred shares, warrants, rights or units. A company that stops trading after the formation day stays in the benchmark.
+
+**Comparison 2:** the picks that are S&P 500 members on the formation day (column `in_sp500`) against all S&P 500 members at the start of the formation day.
+
+We make both benchmarks when the quarter ends, as they were on the formation day. We do not seal or publish the benchmark lists or their prices. For each benchmark, we publish the number of companies and the return.
+
+## Methodology updates
+
+We document material changes to our methodology and preserve previously published results.
+
+[View methodology history →](CHANGELOG.md)
+
+## Disclaimers
 
 This is a model record. It measures the MonkScore signal with fixed rules.
 It is not a fund. It is not a portfolio recommendation. It is not a personal trading record.

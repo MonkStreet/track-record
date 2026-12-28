@@ -2,7 +2,7 @@
 
 [MonkStreet](https://monk.st) gives each stock a score from 0 to 100. We call this score the MonkScore.
 
-Each quarter, we put all US stocks with a MonkScore of 90 or more into one portfolio. Subscribers see this list on [MonkStreet](https://monk.st) on the first morning of the quarter. Before the quarter starts, we publish a fingerprint of the list here. When the quarter ends, we publish the list and its result here.
+Each quarter, we put all US stocks with a MonkScore of 90 or more into one portfolio. Subscribers see this list on [MonkStreet](https://monk.st) on the first morning of the quarter. Before the first trading session of the quarter, we publish a fingerprint of the list here. When the quarter ends, we publish the list and its result here.
 
 [METHODOLOGY.md](METHODOLOGY.md) gives the full rules.
 
@@ -46,7 +46,7 @@ git log --diff-filter=D --oneline -- picks/ seals/ results/   # the result must 
 python scripts/evaluate.py                                     # calculates the numbers again; the result must be OK
 ```
 
-On Windows, use `Get-FileHash -Algorithm SHA256 picks6-Q4.csv`. Use the original file. Do not use a copy that a spreadsheet saved again. The GitHub release of each quarter also has its seal and its proof.
+On Windows, use `Get-FileHash -Algorithm SHA256 picks\2026-Q4.csv`. Use the original file. Do not use a copy that a spreadsheet saved again. The GitHub release of each quarter also has its seal and its proof.
 
 ## Limits of this record
 
@@ -61,4 +61,4 @@ On Windows, use `Get-FileHash -Algorithm SHA256 picks6-Q4.csv`. Use the origin
 
 If you find an error, write to [methodology@monk.st](mailto:methodology@monk.st). We record each correction in [ERRATA.md](ERRATA.md).
 
-This is not investment advice. Read the [disclaimers](METHODOLOGY.md#7-disclaimers).
+This is not investment advice. Read the [disclaimers](METHODOLOGY.md#disclaimers).
