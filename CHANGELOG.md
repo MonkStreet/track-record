@@ -36,19 +36,24 @@ Newest first.
 
 ## MonkScore model versions for portfolios
 
-Each portfolio uses the MonkScore model in force on its formation day; its seal names it. Newest first.
+Each portfolio is selected with the MonkScore model in force on its formation day, and its seal names that model. Previously published scores remain unchanged. Newest first.
 
-| Date | Item | Version | Change |
-|---|---|---|---|
-| 2026-12-19 | Model | 3.11.8 | First published. |
-| 2026-12-18 | Model | 3.11.7 | First published. |
-| 2026-12-17 | Model | 3.11.6 | First published. |
-| 2026-12-16 | Model | 3.11.5 | First published. |
-| 2026-12-15 | Model | 3.11.4 | First published. |
-| 2026-12-11 | Model | 3.11.3 | First published. |
-| 2026-12-03 | Model | 3.11.2 | First published. |
-| 2026-11-11 | Model | 3.11.1 | First published. |
-| 2026-10-26 | Model | 3.11.0 | US peer groups now count each company once, by its ordinary US share. Banks and other financial companies are compared with their own kind in the widest peer groups. Several figures are now built the same way for every company. Price-based checks follow the trading calendar exactly. A US company is scored only when its full data is in. Some data fixes. Applies from 2027-Q1. |
-| 2026-10-22 | Model | 3.10.1 | Past and live scores now use the same timing for new financial statements. Peer groups are more stable. One risk check changes for financial companies. More data for Japanese companies, from their official filings (EDINET). Two data fixes. Applies from 2027-Q1. |
-| 2026-10-03 | Model | 3.10.0 | Peers now include only companies of $300M or more. Applies from 2027-Q1. |
-| 2026-10-01 | Model | 3.9.17 | Model in force at launch |
+| Portfolio | Formation day | Model |
+|---|---|---|
+| 2027-Q1 | January 1, 2027 | Named by its seal |
+| 2026-Q4 | October 1, 2026 | 3.9.17 |
+
+| Date | Version | Change |
+|---|---|---|
+| 2026-12-19 | 3.11.8 | Safety: Shareholder Dilution now looks at new shares issued rather than borrowing, and Paper Profits no longer flags profits that are backed by cash flow. Banks are assessed with measures suited to how they report. |
+| 2026-12-18 | 3.11.7 | Where a US company re-presented earlier years, growth comparisons across those years are set aside. Corrections to how dividends and enterprise value are calculated for some US companies. |
+| 2026-12-17 | 3.11.6 | Share prices quoted in pence or other minor currency units are now read in the right unit. |
+| 2026-12-16 | 3.11.5 | Banks are assessed with measures suited to how they report. |
+| 2026-12-15 | 3.11.4 | Companies that report twice a year can now be assessed on their multi-year growth. Financial companies are assessed with measures suited to how they report. Some data fixes. |
+| 2026-12-11 | 3.11.3 | Insurers are assessed with measures suited to how they report. Some data fixes. |
+| 2026-12-03 | 3.11.2 | For companies outside the US, quarterly figures that do not add up to the annual report are set aside. Some data fixes. |
+| 2026-11-11 | 3.11.1 | Companies that trade in the US only through depositary receipts are now compared with companies from their home market. |
+| 2026-10-26 | 3.11.0 | US peer groups now count each company once, by its ordinary US share. Banks and other financial companies are compared with their own kind in the widest peer groups. Several figures are now built the same way for every company. Price-based checks follow the trading calendar exactly. A US company is scored only when its full data is in. Some data fixes. Applies from 2027-Q1. |
+| 2026-10-22 | 3.10.1 | Past and live scores now use the same timing for new financial statements. Peer groups are more stable. One risk check changes for financial companies. More data for Japanese companies, from their official filings (EDINET). Two data fixes. Applies from 2027-Q1. |
+| 2026-10-03 | 3.10.0 | Peers now include only companies of $300M or more. Applies from 2027-Q1. |
+| 2026-10-01 | 3.9.17 | Model in force at launch |
