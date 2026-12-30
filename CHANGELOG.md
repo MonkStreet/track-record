@@ -45,6 +45,7 @@ Each portfolio is selected with the MonkScore model in force on its formation da
 
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-30 | 3.12.3 | We've refined how MonkScore evaluates business risks, compares companies with their peers and assesses profitability. The Safety pillar now focuses on three risks — Value Trap, Shareholder Dilution and Paper Profits — with a tailored assessment for financial companies. When a company restates its financial results and a reliable growth comparison is temporarily unavailable, MonkScore can now assess the business using its other four pillars. We've also improved peer comparisons for real estate companies and aligned each pillar's peer group with the overall MonkScore. Previously published scores remain unchanged. |
 | 2026-12-19 | 3.11.8 | Safety: Shareholder Dilution now looks at new shares issued rather than borrowing, and Paper Profits no longer flags profits that are backed by cash flow. Banks are assessed with measures suited to how they report. |
 | 2026-12-18 | 3.11.7 | Where a US company re-presented earlier years, growth comparisons across those years are set aside. Corrections to how dividends and enterprise value are calculated for some US companies. |
 | 2026-12-17 | 3.11.6 | Share prices quoted in pence or other minor currency units are now read in the right unit. |
