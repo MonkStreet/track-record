@@ -22,6 +22,7 @@ Newest first.
 
 | Date | Item | Version | Change |
 |---|---|---|---|
+| 2027-01-01 | Benchmark | 1.4 | Clarification: benchmark 1 counts each company once, through its ordinary share. Warrants, preferred shares, notes and other lines that the data supplier lists under a company's name and market value are left out, as the methodology already states. First applied to 2026-Q4, before any result was published. No change to any rule, pick or seal. |
 | 2026-12-28 | Methodology | 1.4 | METHODOLOGY.md reorganised into five sections: how we select companies, how we seal our selections, how we calculate performance, how we calculate our benchmarks, methodology updates. Section 6 "Rule changes" replaced by "Methodology updates". The rules for choosing, sealing, measuring and comparing portfolios are unchanged. |
 | 2026-12-10 | Portfolio 2026-Q4 | 1.0, 1.4 | Sealed on 2026-10-01 under methodology 1.0 (benchmark: S&P 500 equal weight). Benchmark revised after the seal and before any result was published (methodology 1.1 to 1.4). Measured under 1.4. Sealed list unchanged. |
 | 2026-12-10 | Benchmark | 1.4 | We compare each portfolio with two benchmarks. Both use equal weight. Benchmark 1: all US common shares on NYSE or Nasdaq of $300M or more. Benchmark 2: the S&P 500 members on the formation day, against the picks that are members. Reason: each benchmark is the group that the picks come from, with the same weights. Thus the result shows if a MonkScore of 90 or more selects better stocks in that group. |
