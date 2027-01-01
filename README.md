@@ -24,12 +24,14 @@ The script [`scripts/evaluate.py`](scripts/evaluate.py) calculates all numbers a
 
 | Portfolio | Chosen | Fingerprint | Revealed | Picks | Return | Benchmark companies | Benchmark return | Excess | Note |
 |---|---|---|---|---|---|---|---|---|---|
+| 2027-Q1 | 2027-01-01 | [`f5c6589f`](seals/2027-Q1.seal) | due 2027-04-01 | - | - | - | - | - | - |
 | 2026-Q4 | 2026-10-01 | [`53415ce3`](seals/2026-Q4.seal) | due 2027-01-01 | - | - | - | - | - | - |
 
 **Picks in the S&P 500 against the S&P 500 (equal weight)**
 
 | Portfolio | Chosen | Fingerprint | Revealed | Picks | Return | Benchmark companies | Benchmark return | Excess | Note |
 |---|---|---|---|---|---|---|---|---|---|
+| 2027-Q1 | 2027-01-01 | [`f5c6589f`](seals/2027-Q1.seal) | due 2027-04-01 | - | - | - | - | - | - |
 | 2026-Q4 | 2026-10-01 | [`53415ce3`](seals/2026-Q4.seal) | due 2027-01-01 | - | - | - | - | - | - |
 
 Since launch: no portfolio has closed yet.
