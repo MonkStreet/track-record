@@ -1,0 +1,351 @@
+ticker,isin,company_name,sector,industry,monkscore,model_version,methodology_version,status
+NASDAQ:AAPL,US0378331005,Apple Inc.,Technology,Consumer Electronics,100,3.9.17,1.0,live
+NASDAQ:ABNB,US0090661010,"Airbnb, Inc.",Consumer Cyclical,Travel Services,99,3.9.17,1.0,live
+NASDAQ:ADBE,US00724F1012,Adobe Inc.,Technology,Software - Application,97,3.9.17,1.0,live
+NASDAQ:ADPT,US00650F1093,Adaptive Biotechnologies Corporation,Healthcare,Biotechnology,97,3.9.17,1.0,live
+NASDAQ:ADSK,US0527691069,"Autodesk, Inc.",Technology,Software - Application,96,3.9.17,1.0,live
+NASDAQ:ALAB,US04626A1034,"Astera Labs, Inc. Common Stock",Technology,Semiconductors,91,3.9.17,1.0,live
+NASDAQ:ALNY,US02043Q1076,"Alnylam Pharmaceuticals, Inc.",Healthcare,Biotechnology,95,3.9.17,1.0,live
+NASDAQ:AMAT,US0382221051,"Applied Materials, Inc.",Technology,Semiconductors,96,3.9.17,1.0,live
+NASDAQ:AMGN,US0311621009,Amgen Inc.,Healthcare,Drug Manufacturers - General,95,3.9.17,1.0,live
+NASDAQ:APP,US03831W1080,AppLovin Corporation,Technology,Software - Application,98,3.9.17,1.0,live
+NASDAQ:APPF,US03783C1009,AppFolio Inc.,Technology,Software - Application,100,3.9.17,1.0,live
+NASDAQ:APPN,US03782L1017,Appian Corporation,Technology,Software - Infrastructure,99,3.9.17,1.0,live
+NASDAQ:ARDX,US0396971071,"Ardelyx, Inc.",Healthcare,Biotechnology,91,3.9.17,1.0,live
+NASDAQ:ARQT,US03969K1088,"Arcutis Biotherapeutics, Inc.",Healthcare,Biotechnology,97,3.9.17,1.0,live
+NASDAQ:ASML,USN070592100,ASML Holding N.V.,Technology,Semiconductors,99,3.9.17,1.0,live
+NASDAQ:ATEC,US02081G2012,"Alphatec Holdings, Inc.",Healthcare,Medical - Devices,98,3.9.17,1.0,live
+NASDAQ:ATRO,US0464331083,Astronics Corporation,Industrials,Aerospace & Defense,98,3.9.17,1.0,live
+NASDAQ:AVAH,US05356F1057,Aveanna Healthcare Holdings Inc.,Healthcare,Medical - Care Facilities,93,3.9.17,1.0,live
+NASDAQ:AVGO,US11135F1012,Broadcom Inc.,Technology,Semiconductors,96,3.9.17,1.0,live
+NASDAQ:AXGN,US05463X1063,"AxoGen, Inc.",Healthcare,Medical - Devices,91,3.9.17,1.0,live
+NASDAQ:AXSM,US05464T1043,"Axsome Therapeutics, Inc.",Healthcare,Biotechnology,98,3.9.17,1.0,live
+NASDAQ:BCAL,US84252A1060,California BanCorp,Financial Services,Banks - Regional,91,3.9.17,1.0,live
+NASDAQ:BCPC,US0576652004,Balchem Corp,Basic Materials,Chemicals - Specialty,90,3.9.17,1.0,live
+NASDAQ:BKNG,US09857L1089,Booking Holdings Inc.,Consumer Cyclical,Travel Services,94,3.9.17,1.0,live
+NASDAQ:BLZE,US05637B1052,"Backblaze, Inc.",Technology,Software - Infrastructure,96,3.9.17,1.0,live
+NASDAQ:BSVN,US06652N1072,Bank7 Corp.,Financial Services,Banks - Regional,99,3.9.17,1.0,live
+NASDAQ:BTSG,US10950A1060,"BrightSpring Health Services, Inc. Common Stock",Healthcare,Medical - Healthcare Information Services,90,3.9.17,1.0,live
+NASDAQ:BVS,US09075A1088,Bioventus Inc.,Healthcare,Medical - Devices,97,3.9.17,1.0,live
+NASDAQ:BWFG,US06654A1034,"Bankwell Financial Group, Inc.",Financial Services,Banks - Regional,95,3.9.17,1.0,live
+NASDAQ:CACC,US2253101016,Credit Acceptance Corporation,Financial Services,Financial - Credit Services,90,3.9.17,1.0,live
+NASDAQ:CARG,US1417881091,"CarGurus, Inc.",Consumer Cyclical,Auto - Dealerships,97,3.9.17,1.0,live
+NASDAQ:CART,US5653941030,Maplebear Inc.,Technology,Software - Services,98,3.9.17,1.0,live
+NASDAQ:CASH,US59100U1088,"Pathward Financial, Inc.",Financial Services,Banks - Regional,93,3.9.17,1.0,live
+NASDAQ:CASY,US1475281036,"Casey's General Stores, Inc.",Consumer Cyclical,Specialty Retail,90,3.9.17,1.0,live
+NASDAQ:CBNK,US1397371006,"Capital Bancorp, Inc.",Financial Services,Banks - Regional,98,3.9.17,1.0,live
+NASDAQ:CBSH,US2005251036,"Commerce Bancshares, Inc.",Financial Services,Banks - Regional,94,3.9.17,1.0,live
+NASDAQ:CCNE,US1261281075,CNB Financial Corporation,Financial Services,Banks - Regional,97,3.9.17,1.0,live
+NASDAQ:CDNA,US14167L1035,"CareDx, Inc",Healthcare,Medical - Diagnostics & Research,94,3.9.17,1.0,live
+NASDAQ:CERS,US1570851014,Cerus Corporation,Healthcare,Medical - Devices,95,3.9.17,1.0,live
+NASDAQ:CGNX,US1924221039,Cognex Corporation,Technology,"Hardware, Equipment & Parts",91,3.9.17,1.0,live
+NASDAQ:CHEF,US1630861011,"The Chefs' Warehouse, Inc.",Consumer Defensive,Food Distribution,90,3.9.17,1.0,live
+NASDAQ:CHMG,US1640241014,Chemung Financial Corporation,Financial Services,Banks - Regional,97,3.9.17,1.0,live
+NASDAQ:COCO,US92846Q1076,"The Vita Coco Company, Inc.",Consumer Defensive,Beverages - Non-Alcoholic,99,3.9.17,1.0,live
+NASDAQ:COKE,US1910981026,"Coca-Cola Consolidated, Inc.",Consumer Defensive,Beverages - Non-Alcoholic,92,3.9.17,1.0,live
+NASDAQ:COST,US22160K1051,Costco Wholesale Corporation,Consumer Defensive,Discount Stores,94,3.9.17,1.0,live
+NASDAQ:CRDO,KYG254571055,Credo Technology Group Holding Ltd,Technology,Semiconductors,95,3.9.17,1.0,live
+NASDAQ:CROX,US2270461096,"Crocs, Inc.",Consumer Cyclical,Apparel - Footwear & Accessories,92,3.9.17,1.0,live
+NASDAQ:CRVL,US2210061097,CorVel Corporation,Financial Services,Insurance - Brokers,98,3.9.17,1.0,live
+NASDAQ:CTAS,US1729081059,Cintas Corporation,Industrials,Specialty Business Services,98,3.9.17,1.0,live
+NASDAQ:CVLT,US2041661024,"Commvault Systems, Inc.",Technology,Software - Application,92,3.9.17,1.0,live
+NASDAQ:DASH,US25809K1051,"DoorDash, Inc.",Communication Services,Internet Content & Information,95,3.9.17,1.0,live
+NASDAQ:DAVE,US23834J2015,Dave Inc.,Technology,Software - Application,99,3.9.17,1.0,live
+NASDAQ:DCTH,US24661P8077,"Delcath Systems, Inc.",Healthcare,Medical - Devices,90,3.9.17,1.0,live
+NASDAQ:DKNG,US26142V1052,DraftKings Inc.,Consumer Cyclical,"Gambling, Resorts & Casinos",97,3.9.17,1.0,live
+NASDAQ:DLO,KYG290181018,Dlocal Limited,Technology,Software - Infrastructure,90,3.9.17,1.0,live
+NASDAQ:DMLP,US25820R1059,"Dorchester Minerals, L.P.",Energy,Oil & Gas Exploration & Production,100,3.9.17,1.0,live
+NASDAQ:DPZ,US25754A2015,"Domino's Pizza, Inc.",Consumer Cyclical,Restaurants,93,3.9.17,1.0,live
+NASDAQ:DRH,US2527843013,DiamondRock Hospitality Company,Real Estate,REIT - Hotel & Motel,93,3.9.17,1.0,live
+NASDAQ:DXCM,US2521311074,"DexCom, Inc.",Healthcare,Medical - Devices,100,3.9.17,1.0,live
+NASDAQ:EBAY,US2786421030,eBay Inc.,Consumer Cyclical,Specialty Retail,95,3.9.17,1.0,live
+NASDAQ:ERIE,US29530P1021,Erie Indemnity Company,Financial Services,Insurance - Property & Casualty,90,3.9.17,1.0,live
+NASDAQ:ESQ,US29667J1016,"Esquire Financial Holdings, Inc.",Financial Services,Banks - Regional,99,3.9.17,1.0,live
+NASDAQ:ETON,US29772L1089,"Eton Pharmaceuticals, Inc.",Healthcare,Drug Manufacturers - Specialty & Generic,100,3.9.17,1.0,live
+NASDAQ:EVER,US30041R1086,"EverQuote, Inc.",Communication Services,Internet Content & Information,93,3.9.17,1.0,live
+NASDAQ:EXEL,US30161Q1040,"Exelixis, Inc.",Healthcare,Biotechnology,93,3.9.17,1.0,live
+NASDAQ:EXLS,US3020811044,"ExlService Holdings, Inc.",Technology,Information Technology Services,98,3.9.17,1.0,live
+NASDAQ:EXPE,US30212P3038,"Expedia Group, Inc.",Consumer Cyclical,Travel Services,95,3.9.17,1.0,live
+NASDAQ:EXTR,US30226D1063,"Extreme Networks, Inc.",Technology,Communication Equipment,98,3.9.17,1.0,live
+NASDAQ:FAST,US3119001044,Fastenal Company,Industrials,Industrial - Distribution,94,3.9.17,1.0,live
+NASDAQ:FBIZ,US3193901002,"First Business Financial Services, Inc.",Financial Services,Banks - Regional,90,3.9.17,1.0,live
+NASDAQ:FIVE,US33829M1018,"Five Below, Inc.",Consumer Cyclical,Specialty Retail,96,3.9.17,1.0,live
+NASDAQ:FSBC,US33830T1034,Five Star Bancorp,Financial Services,Banks - Regional,92,3.9.17,1.0,live
+NASDAQ:FTDR,US35905A1097,"Frontdoor, Inc.",Consumer Cyclical,Personal Products & Services,98,3.9.17,1.0,live
+NASDAQ:FTNT,US34959E1091,"Fortinet, Inc.",Technology,Software - Infrastructure,100,3.9.17,1.0,live
+NASDAQ:GABC,US3738651047,"German American Bancorp, Inc.",Financial Services,Banks - Regional,92,3.9.17,1.0,live
+NASDAQ:GCMG,US36831E1082,GCM Grosvenor Inc.,Financial Services,Asset Management,90,3.9.17,1.0,live
+NASDAQ:GILD,US3755581036,"Gilead Sciences, Inc.",Healthcare,Drug Manufacturers - General,98,3.9.17,1.0,live
+NASDAQ:GLBE,IL0011741688,Global-e Online Ltd.,Consumer Cyclical,Specialty Retail,100,3.9.17,1.0,live
+NASDAQ:HALO,US40637H1095,"Halozyme Therapeutics, Inc.",Healthcare,Biotechnology,99,3.9.17,1.0,live
+NASDAQ:HAS,US4180561072,"Hasbro, Inc.",Consumer Cyclical,Leisure,91,3.9.17,1.0,live
+NASDAQ:HLNE,US4074971064,Hamilton Lane Incorporated,Financial Services,Asset Management,96,3.9.17,1.0,live
+NASDAQ:HNST,US4383331067,"The Honest Company, Inc.",Consumer Defensive,Household & Personal Products,92,3.9.17,1.0,live
+NASDAQ:HOOD,US7707001027,"Robinhood Markets, Inc.",Financial Services,Financial - Capital Markets,96,3.9.17,1.0,live
+NASDAQ:HQY,US42226A1079,"HealthEquity, Inc.",Healthcare,Medical - Healthcare Information Services,91,3.9.17,1.0,live
+NASDAQ:HROW,US4158581094,"Harrow Health, Inc.",Healthcare,Drug Manufacturers - Specialty & Generic,90,3.9.17,1.0,live
+NASDAQ:HST,US44107P1049,"Host Hotels & Resorts, Inc.",Real Estate,REIT - Hotel & Motel,95,3.9.17,1.0,live
+NASDAQ:IA,US45769N1054,"Innovative Aerosystems, Inc.",Industrials,Aerospace & Defense,92,3.9.17,1.0,live
+NASDAQ:IDCC,US45867G1013,"InterDigital, Inc.",Technology,Software - Application,98,3.9.17,1.0,live
+NASDAQ:IDXX,US45168D1046,"IDEXX Laboratories, Inc.",Healthcare,Medical - Diagnostics & Research,100,3.9.17,1.0,live
+NASDAQ:IESC,US44951W1062,"IES Holdings, Inc.",Industrials,Engineering & Construction,93,3.9.17,1.0,live
+NASDAQ:ILMN,US4523271090,"Illumina, Inc.",Healthcare,Medical - Diagnostics & Research,92,3.9.17,1.0,live
+NASDAQ:INNV,US45784A1043,Innovage Holding Corp.,Healthcare,Medical - Care Facilities,95,3.9.17,1.0,live
+NASDAQ:INOD,US4576422053,Innodata Inc.,Technology,Information Technology Services,100,3.9.17,1.0,live
+NASDAQ:IRDM,US46269C1027,Iridium Communications Inc.,Communication Services,Telecommunications Services,90,3.9.17,1.0,live
+NASDAQ:ISRG,US46120E6023,"Intuitive Surgical, Inc.",Healthcare,Medical - Instruments & Supplies,98,3.9.17,1.0,live
+NASDAQ:JBHT,US4456581077,"J.B. Hunt Transport Services, Inc.",Industrials,Integrated Freight & Logistics,92,3.9.17,1.0,live
+NASDAQ:JKHY,US4262811015,"Jack Henry & Associates, Inc.",Technology,Information Technology Services,92,3.9.17,1.0,live
+NASDAQ:KARO,SGXZ19450089,Karooooo Ltd.,Technology,Software - Application,91,3.9.17,1.0,live
+NASDAQ:KLAC,US4824801009,KLA Corporation,Technology,Semiconductors,99,3.9.17,1.0,live
+NASDAQ:KNSA,GB00BRXB0C07,"Kiniksa Pharmaceuticals International, plc",Healthcare,Medical - Pharmaceuticals,94,3.9.17,1.0,live
+NASDAQ:KRT,US48563L1017,Karat Packaging Inc.,Consumer Cyclical,Packaging & Containers,94,3.9.17,1.0,live
+NASDAQ:LAMR,US5128161099,Lamar Advertising Company,Real Estate,REIT - Specialty,91,3.9.17,1.0,live
+NASDAQ:LECO,US5339001068,"Lincoln Electric Holdings, Inc.",Industrials,Manufacturing - Tools & Accessories,94,3.9.17,1.0,live
+NASDAQ:LFUS,US5370081045,"Littelfuse, Inc.",Technology,"Hardware, Equipment & Parts",92,3.9.17,1.0,live
+NASDAQ:LIND,US5352191093,"Lindblad Expeditions Holdings, Inc.",Consumer Cyclical,Travel Services,96,3.9.17,1.0,live
+NASDAQ:LNTH,US5165441032,"Lantheus Holdings, Inc.",Healthcare,Drug Manufacturers - Specialty & Generic,95,3.9.17,1.0,live
+NASDAQ:LOGI,CH0025751329,Logitech International S.A.,Technology,Computer Hardware,96,3.9.17,1.0,live
+NASDAQ:LOPE,US38526M1062,"Grand Canyon Education, Inc.",Consumer Defensive,Education & Training Services,98,3.9.17,1.0,live
+NASDAQ:LPLA,US50212V1008,LPL Financial Holdings Inc.,Financial Services,Financial - Capital Markets,94,3.9.17,1.0,live
+NASDAQ:LQDA,US53635D2027,Liquidia Corporation,Healthcare,Medical - Pharmaceuticals,98,3.9.17,1.0,live
+NASDAQ:LQDT,US53635B1070,"Liquidity Services, Inc.",Consumer Cyclical,Specialty Retail,99,3.9.17,1.0,live
+NASDAQ:LRCX,US5128073062,Lam Research Corporation,Technology,Semiconductors,99,3.9.17,1.0,live
+NASDAQ:MAMA,US56146T1034,"Mama's Creations, Inc.",Consumer Defensive,Packaged Foods,100,3.9.17,1.0,live
+NASDAQ:MANH,US5627501092,"Manhattan Associates, Inc.",Technology,Software - Application,97,3.9.17,1.0,live
+NASDAQ:MCRI,US6090271072,"Monarch Casino & Resort, Inc.",Consumer Cyclical,"Gambling, Resorts & Casinos",93,3.9.17,1.0,live
+NASDAQ:MEDP,US58506Q1094,"Medpace Holdings, Inc.",Healthcare,Medical - Diagnostics & Research,97,3.9.17,1.0,live
+NASDAQ:MELI,US58733R1023,"MercadoLibre, Inc.",Consumer Cyclical,Specialty Retail,97,3.9.17,1.0,live
+NASDAQ:MGTX,KYG596651029,MeiraGTx Holdings plc,Healthcare,Biotechnology,93,3.9.17,1.0,live
+NASDAQ:MNST,US61174X1090,Monster Beverage Corporation,Consumer Defensive,Beverages - Non-Alcoholic,97,3.9.17,1.0,live
+NASDAQ:MORN,US6177001095,"Morningstar, Inc.",Financial Services,Financial - Data & Stock Exchanges,94,3.9.17,1.0,live
+NASDAQ:MU,US5951121038,"Micron Technology, Inc.",Technology,Semiconductors,90,3.9.17,1.0,live
+NASDAQ:MZTI,US5138471033,The Marzetti Company,Consumer Defensive,Packaged Foods,91,3.9.17,1.0,live
+NASDAQ:NBIX,US64125C1099,"Neurocrine Biosciences, Inc.",Healthcare,Biotechnology,93,3.9.17,1.0,live
+NASDAQ:NFLX,US64110L1061,"Netflix, Inc.",Communication Services,Entertainment,97,3.9.17,1.0,live
+NASDAQ:NPCE,US6412881053,"NeuroPace, Inc.",Healthcare,Medical - Devices,99,3.9.17,1.0,live
+NASDAQ:NRIM,US6667621097,"Northrim BanCorp, Inc.",Financial Services,Banks - Regional,96,3.9.17,1.0,live
+NASDAQ:NSSC,US6304021057,"Napco Security Technologies, Inc.",Industrials,Security & Protection Services,95,3.9.17,1.0,live
+NASDAQ:NTAP,US64110D1046,"NetApp, Inc.",Technology,Computer Hardware,98,3.9.17,1.0,live
+NASDAQ:NTNX,US67059N1081,"Nutanix, Inc.",Technology,Software - Infrastructure,92,3.9.17,1.0,live
+NASDAQ:NUTX,US67079U3068,"Nutex Health, Inc.",Healthcare,Medical - Care Facilities,99,3.9.17,1.0,live
+NASDAQ:NVDA,US67066G1040,NVIDIA Corporation,Technology,Semiconductors,100,3.9.17,1.0,live
+NASDAQ:OBT,US68417L1070,"Orange County Bancorp, Inc.",Financial Services,Banks - Regional,96,3.9.17,1.0,live
+NASDAQ:ODFL,US6795801009,"Old Dominion Freight Line, Inc.",Industrials,Trucking,94,3.9.17,1.0,live
+NASDAQ:ORLY,US67103H1077,"O'Reilly Automotive, Inc.",Consumer Cyclical,Specialty Retail,92,3.9.17,1.0,live
+NASDAQ:PEGA,US7055731035,Pegasystems Inc.,Technology,Software - Application,94,3.9.17,1.0,live
+NASDAQ:PGNY,US74340E1038,"Progyny, Inc.",Healthcare,Medical - Healthcare Plans,94,3.9.17,1.0,live
+NASDAQ:PLBC,US7292731020,Plumas Bancorp,Financial Services,Banks - Regional,92,3.9.17,1.0,live
+NASDAQ:PLTR,US69608A1088,Palantir Technologies Inc.,Technology,Software - Infrastructure,96,3.9.17,1.0,live
+NASDAQ:PODD,US45784P1012,Insulet Corp.,Healthcare,Medical - Devices,92,3.9.17,1.0,live
+NASDAQ:POWL,US7391281067,"Powell Industries, Inc.",Industrials,Electrical Equipment & Parts,94,3.9.17,1.0,live
+NASDAQ:PRCH,US7332451043,"Porch Group, Inc.",Financial Services,Insurance - Property & Casualty,93,3.9.17,1.0,live
+NASDAQ:PTGX,US74366E1029,"Protagonist Therapeutics, Inc.",Healthcare,Biotechnology,91,3.9.17,1.0,live
+NASDAQ:QLYS,US74758T3032,"Qualys, Inc.",Technology,Software - Infrastructure,98,3.9.17,1.0,live
+NASDAQ:QNST,US74874Q1004,"QuinStreet, Inc.",Communication Services,Advertising Agencies,93,3.9.17,1.0,live
+NASDAQ:RDVT,US75704L1044,"Red Violet, Inc.",Technology,Software - Application,91,3.9.17,1.0,live
+NASDAQ:RELY,US75960P1049,"Remitly Global, Inc.",Technology,Software - Infrastructure,95,3.9.17,1.0,live
+NASDAQ:ROKU,US77543R1023,"Roku, Inc.",Communication Services,Entertainment,100,3.9.17,1.0,live
+NASDAQ:ROOT,US77664L2079,"Root, Inc.",Financial Services,Insurance - Property & Casualty,98,3.9.17,1.0,live
+NASDAQ:ROST,US7782961038,"Ross Stores, Inc.",Consumer Cyclical,Apparel - Retail,99,3.9.17,1.0,live
+NASDAQ:RRBI,US75686R2022,"Red River Bancshares, Inc.",Financial Services,Banks - Regional,90,3.9.17,1.0,live
+NASDAQ:SBAC,US78410G1040,SBA Communications Corporation,Real Estate,REIT - Specialty,95,3.9.17,1.0,live
+NASDAQ:SBUX,US8552441094,Starbucks Corporation,Consumer Cyclical,Restaurants,91,3.9.17,1.0,live
+NASDAQ:SEIC,US7841171033,SEI Investments Company,Financial Services,Asset Management,95,3.9.17,1.0,live
+NASDAQ:SEZL,US78435P1057,Sezzle Inc.,Financial Services,Financial - Credit Services,100,3.9.17,1.0,live
+NASDAQ:SGML,CA8265991023,Sigma Lithium Corporation,Basic Materials,Industrial Materials,98,3.9.17,1.0,live
+NASDAQ:SLP,US8292141053,"Simulations Plus, Inc.",Technology,Software - Application,91,3.9.17,1.0,live
+NASDAQ:SMTC,US8168501018,Semtech Corporation,Technology,Semiconductors,93,3.9.17,1.0,live
+NASDAQ:SMTI,US79957L1008,Sanara MedTech Inc.,Healthcare,Medical - Instruments & Supplies,100,3.9.17,1.0,live
+NASDAQ:SNDK,US80004C2008,Sandisk Corporation,Technology,Computer Hardware,100,3.9.17,1.0,live
+NASDAQ:SNEX,US8618961085,StoneX Group Inc.,Financial Services,Financial - Capital Markets,92,3.9.17,1.0,live
+NASDAQ:SONO,US83570H1086,"Sonos, Inc.",Technology,Consumer Electronics,93,3.9.17,1.0,live
+NASDAQ:SRCE,US3369011032,1st Source Corporation,Financial Services,Banks - Regional,93,3.9.17,1.0,live
+NASDAQ:STRL,US8592411016,"Sterling Infrastructure, Inc.",Industrials,Engineering & Construction,98,3.9.17,1.0,live
+NASDAQ:STX,IE00BKVD2N49,Seagate Technology Holdings plc,Technology,Computer Hardware,100,3.9.17,1.0,live
+NASDAQ:TARS,US87650L1035,"Tarsus Pharmaceuticals, Inc.",Healthcare,Biotechnology,90,3.9.17,1.0,live
+NASDAQ:TEAM,US0494681010,Atlassian Corporation,Technology,Software - Application,99,3.9.17,1.0,live
+NASDAQ:TER,US8807701029,"Teradyne, Inc.",Technology,Semiconductors,99,3.9.17,1.0,live
+NASDAQ:TREE,US52603B1070,"LendingTree, Inc.",Financial Services,Financial - Credit Services,96,3.9.17,1.0,live
+NASDAQ:TTWO,US8740541094,"Take-Two Interactive Software, Inc.",Technology,Electronic Gaming & Multimedia,97,3.9.17,1.0,live
+NASDAQ:TVTX,US89422G1076,"Travere Therapeutics, Inc.",Healthcare,Biotechnology,99,3.9.17,1.0,live
+NASDAQ:TW,US8926721064,Tradeweb Markets Inc.,Financial Services,Financial - Capital Markets,91,3.9.17,1.0,live
+NASDAQ:TWFG,US87318A1016,"TWFG, Inc. Common Stock",Financial Services,Insurance - Brokers,91,3.9.17,1.0,live
+NASDAQ:TXG,US88025U1097,"10x Genomics, Inc.",Healthcare,Biotechnology,98,3.9.17,1.0,live
+NASDAQ:ULTA,US90384S3031,"Ulta Beauty, Inc.",Consumer Cyclical,Specialty Retail,96,3.9.17,1.0,live
+NASDAQ:UMBF,US9027881088,UMB Financial Corporation,Financial Services,Banks - Regional,96,3.9.17,1.0,live
+NASDAQ:UROY,US91703D1000,Uranium Royalty Corp.,Energy,Uranium,92,3.9.17,1.0,live
+NASDAQ:USLM,US9119221029,"United States Lime & Minerals, Inc.",Basic Materials,Construction Materials,92,3.9.17,1.0,live
+NASDAQ:VCTR,US92645B1035,"Victory Capital Holdings, Inc.",Financial Services,Asset Management,99,3.9.17,1.0,live
+NASDAQ:VRSK,US92345Y1064,"Verisk Analytics, Inc.",Technology,Software - Services,94,3.9.17,1.0,live
+NASDAQ:VRSN,US92343E1029,"VeriSign, Inc.",Technology,Software - Infrastructure,93,3.9.17,1.0,live
+NASDAQ:WDC,US9581021055,Western Digital Corporation,Technology,Computer Hardware,97,3.9.17,1.0,live
+NASDAQ:WDFC,US9292361071,WD-40 Company,Basic Materials,Chemicals - Specialty,100,3.9.17,1.0,live
+NASDAQ:WING,US9741551033,Wingstop Inc.,Consumer Cyclical,Restaurants,95,3.9.17,1.0,live
+NASDAQ:WSFS,US9293281021,WSFS Financial Corporation,Financial Services,Banks - Regional,95,3.9.17,1.0,live
+NASDAQ:WWD,US9807451037,"Woodward, Inc.",Industrials,Aerospace & Defense,93,3.9.17,1.0,live
+NASDAQ:XERS,US98422E1038,"Xeris Biopharma Holdings, Inc.",Healthcare,Biotechnology,100,3.9.17,1.0,live
+NYSE:ABBV,US00287Y1091,AbbVie Inc.,Healthcare,Drug Manufacturers - General,94,3.9.17,1.0,live
+NYSE:AEM,CA0084741085,Agnico Eagle Mines Limited,Basic Materials,Gold,92,3.9.17,1.0,live
+NYSE:AG,CA32076V1031,First Majestic Silver Corp.,Basic Materials,Silver,91,3.9.17,1.0,live
+NYSE:AGX,US04010E1091,"Argan, Inc.",Industrials,Engineering & Construction,95,3.9.17,1.0,live
+NYSE:AIT,US03820C1053,"Applied Industrial Technologies, Inc.",Industrials,Industrial - Distribution,96,3.9.17,1.0,live
+NYSE:ALL,US0200021014,The Allstate Corporation,Financial Services,Insurance - Property & Casualty,96,3.9.17,1.0,live
+NYSE:ALLE,IE00BFRT3W74,Allegion plc,Industrials,Security & Protection Services,90,3.9.17,1.0,live
+NYSE:AMT,US03027X1000,American Tower Corporation,Real Estate,REIT - Specialty,94,3.9.17,1.0,live
+NYSE:ANET,US0404132054,"Arista Networks, Inc.",Technology,Computer Hardware,99,3.9.17,1.0,live
+NYSE:ANF,US0028962076,Abercrombie & Fitch Co.,Consumer Cyclical,Apparel - Retail,94,3.9.17,1.0,live
+NYSE:AON,IE00BLP1HW54,Aon plc,Financial Services,Insurance - Brokers,90,3.9.17,1.0,live
+NYSE:APH,US0320951017,Amphenol Corporation,Technology,"Hardware, Equipment & Parts",97,3.9.17,1.0,live
+NYSE:ARLO,US04206A1016,"Arlo Technologies, Inc.",Technology,Communication Equipment,98,3.9.17,1.0,live
+NYSE:ASAN,US04342Y1047,"Asana, Inc.",Technology,Software - Application,90,3.9.17,1.0,live
+NYSE:ATI,US01741R1023,ATI Inc.,Industrials,Manufacturing - Metal Fabrication,94,3.9.17,1.0,live
+NYSE:AU,GB00BRXH2664,AngloGold Ashanti plc,Basic Materials,Gold,91,3.9.17,1.0,live
+NYSE:AWI,US04247X1028,"Armstrong World Industries, Inc.",Basic Materials,Construction Materials,94,3.9.17,1.0,live
+NYSE:BAM,CA1130041058,Brookfield Asset Management Ltd.,Financial Services,Asset Management,91,3.9.17,1.0,live
+NYSE:BE,US0937121079,Bloom Energy Corporation,Industrials,Electrical Equipment & Parts,100,3.9.17,1.0,live
+NYSE:BMI,US0565251081,"Badger Meter, Inc.",Industrials,Industrial - Machinery,90,3.9.17,1.0,live
+NYSE:BMY,US1101221083,Bristol-Myers Squibb Company,Healthcare,Drug Manufacturers - General,91,3.9.17,1.0,live
+NYSE:BR,US11133T1034,"Broadridge Financial Solutions, Inc.",Technology,Information Technology Services,91,3.9.17,1.0,live
+NYSE:BRBR,US07831C1036,"BellRing Brands, Inc.",Consumer Defensive,Packaged Foods,98,3.9.17,1.0,live
+NYSE:BURL,US1220171060,"Burlington Stores, Inc.",Consumer Cyclical,Apparel - Retail,91,3.9.17,1.0,live
+NYSE:CAT,US1491231015,Caterpillar Inc.,Industrials,Agricultural - Machinery,93,3.9.17,1.0,live
+NYSE:CCI,US22822V1017,Crown Castle Inc.,Real Estate,REIT - Specialty,97,3.9.17,1.0,live
+NYSE:CHE,US16359R1032,Chemed Corporation,Healthcare,Medical - Care Facilities,98,3.9.17,1.0,live
+NYSE:CHWY,US16679L1098,"Chewy, Inc.",Consumer Cyclical,Specialty Retail,95,3.9.17,1.0,live
+NYSE:CIEN,US1717793095,Ciena Corporation,Technology,Communication Equipment,93,3.9.17,1.0,live
+NYSE:CL,US1941621039,Colgate-Palmolive Company,Consumer Defensive,Household & Personal Products,96,3.9.17,1.0,live
+NYSE:CLS,CA15101Q2071,Celestica Inc.,Technology,"Hardware, Equipment & Parts",96,3.9.17,1.0,live
+NYSE:CMG,US1696561059,"Chipotle Mexican Grill, Inc.",Consumer Cyclical,Restaurants,98,3.9.17,1.0,live
+NYSE:CNK,US17243V1026,"Cinemark Holdings, Inc.",Communication Services,Entertainment,90,3.9.17,1.0,live
+NYSE:CON,US20603L1026,"Concentra Group Holdings Parent, Inc.",Healthcare,Medical - Care Facilities,92,3.9.17,1.0,live
+NYSE:CRS,US1442851036,Carpenter Technology Corporation,Basic Materials,Steel,94,3.9.17,1.0,live
+NYSE:CW,US2315611010,Curtiss-Wright Corporation,Industrials,Aerospace & Defense,95,3.9.17,1.0,live
+NYSE:DCI,US2576511099,"Donaldson Company, Inc.",Industrials,Industrial - Machinery,91,3.9.17,1.0,live
+NYSE:DECK,US2435371073,Deckers Outdoor Corporation,Consumer Cyclical,Apparel - Footwear & Accessories,95,3.9.17,1.0,live
+NYSE:DELL,US24703L2025,Dell Technologies Inc.,Technology,Computer Hardware,92,3.9.17,1.0,live
+NYSE:DOCS,US26622P1075,"Doximity, Inc.",Healthcare,Medical - Healthcare Information Services,97,3.9.17,1.0,live
+NYSE:EAT,US1096411004,"Brinker International, Inc.",Consumer Cyclical,Restaurants,100,3.9.17,1.0,live
+NYSE:EGP,US2772761019,"EastGroup Properties, Inc.",Real Estate,REIT - Industrial,90,3.9.17,1.0,live
+NYSE:ELF,US26856L1035,"e.l.f. Beauty, Inc.",Consumer Defensive,Household & Personal Products,95,3.9.17,1.0,live
+NYSE:ELS,US29472R1086,"Equity LifeStyle Properties, Inc.",Real Estate,REIT - Residential,98,3.9.17,1.0,live
+NYSE:EME,US29084Q1004,"EMCOR Group, Inc.",Industrials,Engineering & Construction,90,3.9.17,1.0,live
+NYSE:ENVA,US29357K1034,"Enova International, Inc.",Financial Services,Financial - Credit Services,93,3.9.17,1.0,live
+NYSE:EOG,US26875P1012,"EOG Resources, Inc.",Energy,Oil & Gas Exploration & Production,94,3.9.17,1.0,live
+NYSE:EPAC,US2927651040,Enerpac Tool Group Corp.,Industrials,Industrial - Machinery,92,3.9.17,1.0,live
+NYSE:ERO,CA2960061091,Ero Copper Corp.,Basic Materials,Copper,92,3.9.17,1.0,live
+NYSE:ETSY,US29786A1060,"Etsy, Inc.",Consumer Cyclical,Specialty Retail,97,3.9.17,1.0,live
+NYSE:EVR,US29977A1051,Evercore Inc.,Financial Services,Financial - Capital Markets,98,3.9.17,1.0,live
+NYSE:EXPD,US3021301094,"Expeditors International of Washington, Inc.",Industrials,Integrated Freight & Logistics,93,3.9.17,1.0,live
+NYSE:FBK,US30257X1046,FB Financial Corporation,Financial Services,Banks - Regional,94,3.9.17,1.0,live
+NYSE:FBP,PR3186727065,First BanCorp.,Financial Services,Banks - Regional,93,3.9.17,1.0,live
+NYSE:FHI,US3142111034,"Federated Hermes, Inc.",Financial Services,Asset Management,94,3.9.17,1.0,live
+NYSE:FICO,US3032501047,Fair Isaac Corporation,Technology,Software - Application,98,3.9.17,1.0,live
+NYSE:FIGS,US30260D1037,"FIGS, Inc.",Consumer Cyclical,Apparel - Manufacturers,97,3.9.17,1.0,live
+NYSE:FIX,US1999081045,"Comfort Systems USA, Inc.",Industrials,Engineering & Construction,100,3.9.17,1.0,live
+NYSE:FNV,CA3518581051,Franco-Nevada Corporation,Basic Materials,Gold,93,3.9.17,1.0,live
+NYSE:FR,US32054K1034,"First Industrial Realty Trust, Inc.",Real Estate,REIT - Industrial,92,3.9.17,1.0,live
+NYSE:FSS,US3138551086,Federal Signal Corporation,Industrials,Agricultural - Machinery,92,3.9.17,1.0,live
+NYSE:FTI,GB00BDSFG982,TechnipFMC plc,Energy,Oil & Gas Equipment & Services,98,3.9.17,1.0,live
+NYSE:GEV,US36828A1016,GE Vernova Inc.,Industrials,Industrial - Machinery,91,3.9.17,1.0,live
+NYSE:GFF,US3984331021,Griffon Corporation,Basic Materials,Construction Materials,95,3.9.17,1.0,live
+NYSE:GGG,US3841091040,Graco Inc.,Industrials,Industrial - Machinery,94,3.9.17,1.0,live
+NYSE:GIC,US37892E1029,Global Industrial Co,Industrials,Industrial - Distribution,92,3.9.17,1.0,live
+NYSE:GKOS,US3773221029,Glaukos Corporation,Healthcare,Medical - Devices,96,3.9.17,1.0,live
+NYSE:GRDN,US40145W1018,"Guardian Pharmacy Services, Inc.",Healthcare,Medical - Care Facilities,99,3.9.17,1.0,live
+NYSE:GRMN,CH0114405324,Garmin Ltd.,Technology,"Hardware, Equipment & Parts",94,3.9.17,1.0,live
+NYSE:GRND,US39854F1012,Grindr Inc.,Technology,Software - Application,95,3.9.17,1.0,live
+NYSE:GWW,US3848021040,"W.W. Grainger, Inc.",Industrials,Industrial - Distribution,97,3.9.17,1.0,live
+NYSE:HCI,US40416E1038,"HCI Group, Inc.",Financial Services,Insurance - Property & Casualty,97,3.9.17,1.0,live
+NYSE:HEI,US4228061093,HEICO Corporation,Industrials,Aerospace & Defense,97,3.9.17,1.0,live
+NYSE:HL,US4227041062,Hecla Mining Company,Basic Materials,Other Precious Metals,97,3.9.17,1.0,live
+NYSE:HRB,US0936711052,"H&R Block, Inc.",Consumer Cyclical,Personal Products & Services,93,3.9.17,1.0,live
+NYSE:HRTG,US42727J1025,"Heritage Insurance Holdings, Inc.",Financial Services,Insurance - Property & Casualty,95,3.9.17,1.0,live
+NYSE:HWM,US4432011082,Howmet Aerospace Inc.,Industrials,Aerospace & Defense,100,3.9.17,1.0,live
+NYSE:IAG,CA4509131088,Iamgold Corporation,Basic Materials,Gold,95,3.9.17,1.0,live
+NYSE:IDT,US4489475073,IDT Corporation,Communication Services,Telecommunications Services,95,3.9.17,1.0,live
+NYSE:IMAX,CA45245E1097,IMAX Corporation,Communication Services,Entertainment,90,3.9.17,1.0,live
+NYSE:INVH,US46187W1071,Invitation Homes Inc.,Real Estate,REIT - Residential,90,3.9.17,1.0,live
+NYSE:IT,US3666511072,"Gartner, Inc.",Technology,Information Technology Services,96,3.9.17,1.0,live
+NYSE:ITW,US4523081093,Illinois Tool Works Inc.,Industrials,Industrial - Machinery,95,3.9.17,1.0,live
+NYSE:JBL,US4663131039,Jabil Inc.,Technology,"Hardware, Equipment & Parts",91,3.9.17,1.0,live
+NYSE:KEYS,US49338L1035,"Keysight Technologies, Inc.",Technology,"Hardware, Equipment & Parts",97,3.9.17,1.0,live
+NYSE:KGC,CA4969024047,Kinross Gold Corporation,Basic Materials,Gold,95,3.9.17,1.0,live
+NYSE:KTB,US50050N1037,"Kontoor Brands, Inc.",Consumer Cyclical,Apparel - Manufacturers,92,3.9.17,1.0,live
+NYSE:LLY,US5324571083,Eli Lilly and Company,Healthcare,Drug Manufacturers - General,98,3.9.17,1.0,live
+NYSE:LVS,US5178341070,Las Vegas Sands Corp.,Consumer Cyclical,"Gambling, Resorts & Casinos",91,3.9.17,1.0,live
+NYSE:MA,US57636Q1040,Mastercard Incorporated,Financial Services,Financial - Credit Services,98,3.9.17,1.0,live
+NYSE:MCO,US6153691059,Moody's Corporation,Financial Services,Financial - Data & Stock Exchanges,99,3.9.17,1.0,live
+NYSE:MCY,US5894001008,Mercury General Corporation,Financial Services,Insurance - Property & Casualty,97,3.9.17,1.0,live
+NYSE:MGY,US5596631094,Magnolia Oil & Gas Corporation,Energy,Oil & Gas Exploration & Production,97,3.9.17,1.0,live
+NYSE:MMM,US88579Y1010,3M Company,Industrials,Conglomerates,90,3.9.17,1.0,live
+NYSE:NEM,US6516391066,Newmont Corporation,Basic Materials,Gold,94,3.9.17,1.0,live
+NYSE:NEU,US6515871076,NewMarket Corporation,Basic Materials,Chemicals - Specialty,92,3.9.17,1.0,live
+NYSE:NGVT,US45688C1071,Ingevity Corporation,Basic Materials,Chemicals - Specialty,94,3.9.17,1.0,live
+NYSE:NIC,US65406E1029,"Nicolet Bankshares, Inc.",Financial Services,Banks - Regional,90,3.9.17,1.0,live
+NYSE:NU,KYG6683N1034,Nu Holdings Ltd.,Financial Services,Banks - Regional,100,3.9.17,1.0,live
+NYSE:NVT,IE00BDVJJQ56,nVent Electric plc,Industrials,Electrical Equipment & Parts,92,3.9.17,1.0,live
+NYSE:NYT,US6501111073,The New York Times Company,Communication Services,Publishing,96,3.9.17,1.0,live
+NYSE:ODC,US6778641000,Oil-Dri Corporation of America,Basic Materials,Chemicals - Specialty,96,3.9.17,1.0,live
+NYSE:OHI,US6819361006,"Omega Healthcare Investors, Inc.",Real Estate,REIT - Healthcare Facilities,98,3.9.17,1.0,live
+NYSE:ONON,CH1134540470,On Holding AG,Consumer Cyclical,Apparel - Footwear & Accessories,91,3.9.17,1.0,live
+NYSE:ONTO,US6833441057,Onto Innovation Inc.,Technology,Semiconductors,90,3.9.17,1.0,live
+NYSE:OOMA,US6834161019,"Ooma, Inc.",Communication Services,Telecommunications Services,100,3.9.17,1.0,live
+NYSE:OSCR,US6877931096,"Oscar Health, Inc.",Healthcare,Medical - Healthcare Plans,92,3.9.17,1.0,live
+NYSE:OUT,US69007J3041,Outfront Media Inc.,Real Estate,REIT - Specialty,99,3.9.17,1.0,live
+NYSE:P,US74624M1027,"Everpure, Inc.",Technology,Computer Hardware,96,3.9.17,1.0,live
+NYSE:PAY,US70439P1084,"Paymentus Holdings, Inc.",Technology,Software - Infrastructure,91,3.9.17,1.0,live
+NYSE:PH,US7010941042,Parker-Hannifin Corporation,Industrials,Industrial - Machinery,100,3.9.17,1.0,live
+NYSE:PINS,US72352L1061,"Pinterest, Inc.",Communication Services,Internet Content & Information,90,3.9.17,1.0,live
+NYSE:PJT,US69343T1079,PJT Partners Inc.,Financial Services,Investment - Banking & Investment Services,100,3.9.17,1.0,live
+NYSE:PM,US7181721090,Philip Morris International Inc.,Consumer Defensive,Tobacco,95,3.9.17,1.0,live
+NYSE:PSA,US74460D1090,Public Storage,Real Estate,REIT - Industrial,100,3.9.17,1.0,live
+NYSE:RACE,NL0011585146,Ferrari N.V.,Consumer Cyclical,Auto - Manufacturers,96,3.9.17,1.0,live
+NYSE:RBLX,US7710491033,Roblox Corporation,Technology,Electronic Gaming & Multimedia,97,3.9.17,1.0,live
+NYSE:RDDT,US75734B1008,"Reddit, Inc.",Communication Services,Internet Content & Information,100,3.9.17,1.0,live
+NYSE:RHP,US78377T1079,"Ryman Hospitality Properties, Inc.",Real Estate,REIT - Hotel & Motel,96,3.9.17,1.0,live
+NYSE:RL,US7512121010,Ralph Lauren Corporation,Consumer Cyclical,Apparel - Manufacturers,96,3.9.17,1.0,live
+NYSE:RMD,US7611521078,ResMed Inc.,Healthcare,Medical - Instruments & Supplies,93,3.9.17,1.0,live
+NYSE:RNG,US76680R2067,"RingCentral, Inc.",Technology,Software - Application,96,3.9.17,1.0,live
+NYSE:ROK,US7739031091,"Rockwell Automation, Inc.",Industrials,Industrial - Machinery,98,3.9.17,1.0,live
+NYSE:ROL,US7757111049,"Rollins, Inc.",Industrials,Specialty Business Services,96,3.9.17,1.0,live
+NYSE:RSI,US7820111000,"Rush Street Interactive, Inc.",Consumer Cyclical,"Gambling, Resorts & Casinos",90,3.9.17,1.0,live
+NYSE:SCCO,US84265V1052,Southern Copper Corporation,Basic Materials,Copper,99,3.9.17,1.0,live
+NYSE:SGHC,GG00BMG42V42,Super Group (SGHC) Limited,Consumer Cyclical,"Gambling, Resorts & Casinos",99,3.9.17,1.0,live
+NYSE:SHW,US8243481061,The Sherwin-Williams Company,Basic Materials,Chemicals - Specialty,98,3.9.17,1.0,live
+NYSE:SII,CA8520662088,Sprott Inc.,Financial Services,Asset Management,100,3.9.17,1.0,live
+NYSE:SKT,US8754651060,Tanger Inc.,Real Estate,REIT - Retail,96,3.9.17,1.0,live
+NYSE:SM,US78454L1008,SM Energy Company,Energy,Oil & Gas Exploration & Production,91,3.9.17,1.0,live
+NYSE:SN,KYG8068L1086,"SharkNinja, Inc.",Consumer Cyclical,"Furnishings, Fixtures & Appliances",99,3.9.17,1.0,live
+NYSE:SNOW,US8334451098,Snowflake Inc.,Technology,Software - Application,93,3.9.17,1.0,live
+NYSE:SPG,US8288061091,"Simon Property Group, Inc.",Real Estate,REIT - Retail,99,3.9.17,1.0,live
+NYSE:SPHR,US55826T1025,Sphere Entertainment Co.,Communication Services,Entertainment,92,3.9.17,1.0,live
+NYSE:SPOT,LU1778762911,Spotify Technology S.A.,Communication Services,Internet Content & Information,98,3.9.17,1.0,live
+NYSE:SSD,US8290731053,"Simpson Manufacturing Co., Inc.",Basic Materials,Construction Materials,90,3.9.17,1.0,live
+NYSE:TJX,US8725401090,"The TJX Companies, Inc.",Consumer Cyclical,Apparel - Retail,96,3.9.17,1.0,live
+NYSE:TOST,US8887871080,"Toast, Inc.",Technology,Software - Infrastructure,94,3.9.17,1.0,live
+NYSE:TPL,US88262P1021,Texas Pacific Land Corporation,Energy,Oil & Gas Exploration & Production,93,3.9.17,1.0,live
+NYSE:TPR,US8760301072,"Tapestry, Inc.",Consumer Cyclical,Luxury Goods,99,3.9.17,1.0,live
+NYSE:TT,IE00BK9ZQ967,Trane Technologies plc,Industrials,Industrial - Machinery,96,3.9.17,1.0,live
+NYSE:TTC,US8910921084,The Toro Company,Industrials,Manufacturing - Tools & Accessories,93,3.9.17,1.0,live
+NYSE:UDR,US9026531049,"UDR, Inc.",Real Estate,REIT - Residential,93,3.9.17,1.0,live
+NYSE:UI,US90353W1036,Ubiquiti Inc.,Technology,Communication Equipment,100,3.9.17,1.0,live
+NYSE:ULS,US9037311076,UL Solutions Inc.,Industrials,Specialty Business Services,97,3.9.17,1.0,live
+NYSE:UVE,US91359V1070,"Universal Insurance Holdings, Inc.",Financial Services,Insurance - Property & Casualty,93,3.9.17,1.0,live
+NYSE:V,US92826C8394,Visa Inc.,Financial Services,Financial - Credit Services,95,3.9.17,1.0,live
+NYSE:VEEV,US9224751084,Veeva Systems Inc.,Technology,Software - Application,97,3.9.17,1.0,live
+NYSE:VIK,BMG93A5A1010,Viking Holdings Ltd,Consumer Cyclical,Travel Services,93,3.9.17,1.0,live
+NYSE:VLTO,US92338C1036,Veralto Corporation,Industrials,Industrial - Pollution & Treatment Controls,93,3.9.17,1.0,live
+NYSE:VRT,US92537N1081,Vertiv Holdings Co,Industrials,Electrical Equipment & Parts,97,3.9.17,1.0,live
+NYSE:VSXY,US9264001028,Victoria's Secret & Company,Consumer Cyclical,Apparel - Retail,94,3.9.17,1.0,live
+NYSE:WEAV,US94724R1086,"Weave Communications, Inc.",Technology,Software - Application,93,3.9.17,1.0,live
+NYSE:WK,US98139A1051,Workiva Inc.,Technology,Software - Application,90,3.9.17,1.0,live
+NYSE:WSM,US9699041011,"Williams-Sonoma, Inc.",Consumer Cyclical,Specialty Retail,98,3.9.17,1.0,live
+NYSE:WST,US9553061055,"West Pharmaceutical Services, Inc.",Healthcare,Medical - Instruments & Supplies,91,3.9.17,1.0,live
+NYSE:WT,US97717P1049,"WisdomTree, Inc.",Financial Services,Asset Management,97,3.9.17,1.0,live
+NYSE:WTS,US9427491025,"Watts Water Technologies, Inc.",Industrials,Industrial - Machinery,97,3.9.17,1.0,live
+NYSE:XPO,US9837931008,"XPO Logistics, Inc.",Industrials,Trucking,92,3.9.17,1.0,live
+NYSE:YETI,US98585X1046,"YETI Holdings, Inc.",Consumer Cyclical,Leisure,97,3.9.17,1.0,live
+NYSE:YOU,US18467V1098,"Clear Secure, Inc.",Technology,Software - Application,93,3.9.17,1.0,live
+NYSE:ZETA,US98956A1051,Zeta Global Holdings Corp.,Technology,Software - Application,95,3.9.17,1.0,live
+NYSE:ZWS,US98983L1089,Zurn Elkay Water Solutions Corporation,Industrials,Industrial - Machinery,91,3.9.17,1.0,live
