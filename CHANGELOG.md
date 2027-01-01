@@ -40,7 +40,7 @@ Each portfolio is selected with the MonkScore model in force on its formation da
 
 | Portfolio | Formation day | Model |
 |---|---|---|
-| 2027-Q1 | January 1, 2027 | Named by its seal |
+| 2027-Q1 | January 1, 2027 | 3.12.3 |
 | 2026-Q4 | October 1, 2026 | 3.9.17 |
 
 | Date | Version | Change |
