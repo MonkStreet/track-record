@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" font-family="sans-serif" font-size="12" role="img" aria-labelledby="t">
+<title id="t">Growth of $1 by closed quarter, at equal weight. All picks against all US shares of $300M or more; picks in the S&amp;P 500 against the S&amp;P 500</title>
+<rect width="720" height="720" fill="#fcfcfb"/>
+<text x="72" y="20" fill="#0b0b0b" font-weight="bold" font-size="14">All picks against all US shares of $300M or more</text>
+<line x1="72" y1="304.0" x2="656" y2="304.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="308.0" text-anchor="end" fill="#52514e">$0.94</text>
+<line x1="72" y1="254.4" x2="656" y2="254.4" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="258.4" text-anchor="end" fill="#52514e">$0.96</text>
+<line x1="72" y1="204.8" x2="656" y2="204.8" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="208.8" text-anchor="end" fill="#52514e">$0.98</text>
+<line x1="72" y1="155.2" x2="656" y2="155.2" stroke="#52514e" stroke-width="1"/>
+<text x="64" y="159.2" text-anchor="end" fill="#52514e">$1.00</text>
+<line x1="72" y1="105.6" x2="656" y2="105.6" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="109.6" text-anchor="end" fill="#52514e">$1.02</text>
+<line x1="72" y1="56.0" x2="656" y2="56.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="60.0" text-anchor="end" fill="#52514e">$1.04</text>
+<text x="72.0" y="324" text-anchor="middle" fill="#52514e">Start</text>
+<text x="656.0" y="324" text-anchor="middle" fill="#52514e">2026-Q4</text>
+<text x="364.0" y="348" text-anchor="middle" fill="#0b0b0b">End of quarter</text>
+<text x="16" y="180.0" text-anchor="middle" fill="#0b0b0b" transform="rotate(-90 16 180.0)">Growth of $1</text>
+<polyline points="72.0,155.2 656.0,286.8" fill="none" stroke="#eb6834" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="72.0" cy="155.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="656.0" cy="286.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="666.0" y="290.8" fill="#0b0b0b">$0.95</text>
+<polyline points="72.0,155.2 656.0,153.5" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="72.0" cy="155.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="656.0" cy="153.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="666.0" y="157.5" fill="#0b0b0b">$1.00</text>
+<line x1="72" y1="40" x2="96" y2="40" stroke="#2a78d6" stroke-width="2"/>
+<text x="102" y="44" fill="#0b0b0b">All picks</text>
+<line x1="352" y1="40" x2="376" y2="40" stroke="#eb6834" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="382" y="44" fill="#0b0b0b">All US shares of $300M or more</text>
+<text x="72" y="380" fill="#0b0b0b" font-weight="bold" font-size="14">Picks in the S&amp;P 500 against the S&amp;P 500 (equal weight)</text>
+<line x1="72" y1="664.0" x2="656" y2="664.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="668.0" text-anchor="end" fill="#52514e">$0.94</text>
+<line x1="72" y1="614.4" x2="656" y2="614.4" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="618.4" text-anchor="end" fill="#52514e">$0.96</text>
+<line x1="72" y1="564.8" x2="656" y2="564.8" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="568.8" text-anchor="end" fill="#52514e">$0.98</text>
+<line x1="72" y1="515.2" x2="656" y2="515.2" stroke="#52514e" stroke-width="1"/>
+<text x="64" y="519.2" text-anchor="end" fill="#52514e">$1.00</text>
+<line x1="72" y1="465.6" x2="656" y2="465.6" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="469.6" text-anchor="end" fill="#52514e">$1.02</text>
+<line x1="72" y1="416.0" x2="656" y2="416.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="420.0" text-anchor="end" fill="#52514e">$1.04</text>
+<text x="72.0" y="684" text-anchor="middle" fill="#52514e">Start</text>
+<text x="656.0" y="684" text-anchor="middle" fill="#52514e">2026-Q4</text>
+<text x="364.0" y="708" text-anchor="middle" fill="#0b0b0b">End of quarter</text>
+<text x="16" y="540.0" text-anchor="middle" fill="#0b0b0b" transform="rotate(-90 16 540.0)">Growth of $1</text>
+<polyline points="72.0,515.2 656.0,438.0" fill="none" stroke="#eb6834" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="72.0" cy="515.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="656.0" cy="438.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="666.0" y="442.0" fill="#0b0b0b">$1.03</text>
+<polyline points="72.0,515.2 656.0,525.3" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="72.0" cy="515.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="656.0" cy="525.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="666.0" y="529.3" fill="#0b0b0b">$1.00</text>
+<line x1="72" y1="400" x2="96" y2="400" stroke="#2a78d6" stroke-width="2"/>
+<text x="102" y="404" fill="#0b0b0b">Picks in the S&amp;P 500</text>
+<line x1="352" y1="400" x2="376" y2="400" stroke="#eb6834" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="382" y="404" fill="#0b0b0b">S&amp;P 500 (equal weight)</text>
+</svg>

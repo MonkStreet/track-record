@@ -25,16 +25,20 @@ The script [`scripts/evaluate.py`](scripts/evaluate.py) calculates all numbers a
 | Portfolio | Chosen | Fingerprint | Revealed | Picks | Return | Benchmark companies | Benchmark return | Excess | Note |
 |---|---|---|---|---|---|---|---|---|---|
 | 2027-Q1 | 2027-01-01 | [`f5c6589f`](seals/2027-Q1.seal) | due 2027-04-01 | - | - | - | - | - | - |
-| 2026-Q4 | 2026-10-01 | [`53415ce3`](seals/2026-Q4.seal) | due 2027-01-01 | - | - | - | - | - | - |
+| [2026-Q4](results/2026-Q4.csv) | 2026-10-01 | [`53415ce3`](seals/2026-Q4.seal) | 2027-01-01 | 350 | +0.07% | 3337 | -5.31% | +5.37% | - |
 
 **Picks in the S&P 500 against the S&P 500 (equal weight)**
 
 | Portfolio | Chosen | Fingerprint | Revealed | Picks | Return | Benchmark companies | Benchmark return | Excess | Note |
 |---|---|---|---|---|---|---|---|---|---|
 | 2027-Q1 | 2027-01-01 | [`f5c6589f`](seals/2027-Q1.seal) | due 2027-04-01 | - | - | - | - | - | - |
-| 2026-Q4 | 2026-10-01 | [`53415ce3`](seals/2026-Q4.seal) | due 2027-01-01 | - | - | - | - | - | - |
+| [2026-Q4](results/2026-Q4.csv) | 2026-10-01 | [`53415ce3`](seals/2026-Q4.seal) | 2027-01-01 | 110 | -0.41% | 503 | +3.11% | -3.52% | - |
 
-Since launch: no portfolio has closed yet.
+Since launch, all picks: $1 is now $1.00. In all US shares of $300M or more: $0.95. Quarters won: 1 of 1.
+
+Since launch, picks in the S&P 500: $1 is now $1.00. In the S&P 500 (equal weight): $1.03. Quarters won: 0 of 1.
+
+![Growth of $1 for each comparison, at equal weight, one point for each closed quarter](results/equity.svg)
 <!-- results:end -->
 
 ## Check us
